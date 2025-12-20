@@ -1,185 +1,185 @@
-# LINE Beauty Booking System - Usage Guide
+# LINE 美業預約系統｜使用指南（USAGE）
 
-Complete guide for using the LINE Beauty Booking System after deployment.
+本文件說明系統在部署完成後的完整使用方式。
 
-## Table of Contents
+## 目錄
 
-- [System Overview](#system-overview)
-- [User Roles](#user-roles)
-- [Customer Journey](#customer-journey)
-- [Admin Operations](#admin-operations)
-- [LINE Notifications](#line-notifications)
-- [Automated Features](#automated-features)
-- [Tips and Best Practices](#tips-and-best-practices)
-- [FAQ](#faq)
+- [系統總覽](#system-overview)
+- [使用者角色](#user-roles)
+- [顧客旅程](#customer-journey)
+- [後台操作](#admin-operations)
+- [LINE 通知](#line-notifications)
+- [自動化功能](#automated-features)
+- [建議與最佳實務](#tips-and-best-practices)
+- [常見問題 FAQ](#faq)
 
 ---
 
 ## System Overview
 
-The LINE Beauty Booking System is a comprehensive booking management solution that integrates:
+LINE 美業預約系統是一套整合式預約管理解決方案，包含：
 
-- **LINE LIFF**: Customer-facing booking interface
-- **Google Apps Script**: Backend logic and API
-- **Google Sheets**: Database for bookings, services, and customers
-- **LINE Messaging API**: Automated notifications
-- **Google Calendar**: (Optional) Booking synchronization
+- **LINE LIFF**：面向顧客的預約表單介面
+- **Google Apps Script**：後端邏輯與 API
+- **Google Sheets**：預約、服務與顧客的資料庫
+- **LINE Messaging API**：自動通知訊息
+- **Google Calendar**（選用）：預約同步
 
-### Key Features
+### 核心功能
 
-✅ Self-service booking through LINE  
-✅ Admin dashboard for managing bookings  
-✅ Automated LINE notifications with Flex Messages  
-✅ Daily reminder system  
-✅ Customer relationship management  
-✅ Google Calendar integration  
-✅ Mobile-responsive design  
+✅ 透過 LINE 的自助式預約  
+✅ 後台儀表板管理預約  
+✅ 以 Flex Message 發送自動通知  
+✅ 每日提醒系統  
+✅ 顧客關係管理（CRM）  
+✅ Google 行事曆整合  
+✅ 行動裝置友善設計  
 
 ---
 
 ## User Roles
 
-### 1. Customer
-- Submit booking requests via LINE
-- Receive booking confirmations and updates
-- Get automated reminders
+### 1. 顧客（Customer）
+- 透過 LINE 送出預約申請
+- 接收預約確認與變更通知
+- 自動接收提醒訊息
 
-### 2. Admin/Staff
-- Review and approve bookings
-- Reschedule appointments
-- View booking statistics
-- Manage services and pricing
+### 2. 管理者／員工（Admin/Staff）
+- 審核與批准預約
+- 變更預約時間
+- 檢視預約統計
+- 管理服務與價格
 
 ---
 
 ## Customer Journey
 
-### Step 1: Access Booking Form
+### Step 1：開啟預約表單
 
-Customers can access the booking form in two ways:
+顧客可透過兩種方式開啟表單：
 
-**Option A: Through LINE Official Account**
-1. Add your business LINE Official Account
-2. Send a message or click on a rich menu button
-3. LIFF app opens automatically
+**方式 A：透過 LINE 官方帳號**
+1. 顧客加入你的 LINE 官方帳號
+2. 傳訊息或點選 Rich Menu 按鈕
+3. LIFF App 自動開啟
 
-**Option B: Direct LIFF URL**
-1. Share the LIFF URL: `https://liff.line.me/[YOUR_LIFF_ID]`
-2. Customer opens in LINE app
-3. Booking form loads
+**方式 B：直接 LIFF 連結**
+1. 分享 LIFF URL：`https://liff.line.me/[YOUR_LIFF_ID]`
+2. 顧客於 LINE App 中開啟
+3. 載入預約表單
 
-### Step 2: Fill Out Booking Form
+### Step 2：填寫預約表單
 
-The form automatically captures:
-- LINE UserID (for notifications)
-- LINE Display Name (auto-filled in name field)
+表單會自動取得：
+- LINE UserID（用於發送通知）
+- LINE 顯示名稱（自動填入姓名欄）
 
-Customer needs to provide:
-- **Name**: Full name (required)
-- **Phone**: Contact number in format 0912345678 (required)
-- **Date**: Booking date (cannot be in the past) (required)
-- **Time**: Preferred time (supports any time like 11:13) (required)
-- **Service**: Select from available services (required)
-- **Note**: Any special requirements (optional)
+顧客需要提供：
+- **Name**：姓名（必填）
+- **Phone**：電話（格式 0912345678，必填）
+- **Date**：日期（不可為過去日期，必填）
+- **Time**：時間（支援如 11:13 這類任意分鐘，必填）
+- **Service**：服務項目（必填）
+- **Note**：備註（選填）
 
-### Step 3: Submit Booking
+### Step 3：送出預約
 
-1. Click "送出預約" (Submit Booking)
-2. Form validates all required fields
-3. Data is sent to backend
-4. Success message appears
-5. LIFF window closes automatically after 3 seconds
+1. 點擊「送出預約」
+2. 表單會驗證所有必填欄位
+3. 資料送至後端
+4. 顯示成功提示
+5. 約 3 秒後 LIFF 視窗自動關閉
 
-### Step 4: Wait for Confirmation
+### Step 4：等待審核
 
-- Booking status is set to "Pending"
-- Customer receives success message in the form
-- Waits for admin to review
+- 預約狀態將為「Pending」
+- 顧客在表單內收到成功提示
+- 等候管理者審核
 
-### Step 5: Receive Confirmation
+### Step 5：接收確認
 
-When admin approves:
-- Customer receives a **Confirmation Flex Message** in LINE
-- Booking status changes to "Confirmed"
-- If calendar sync is enabled, event is added to Google Calendar
+當管理者批准：
+- 顧客會在 LINE 收到「預約確認」Flex Message
+- 狀態改為「Confirmed」
+- 若啟用行事曆同步，會新增行程
 
 ---
 
 ## Admin Operations
 
-### Accessing the Admin Dashboard
+### 存取管理後台
 
-1. Open the admin URL: `[YOUR_WEB_APP_URL]?page=admin`
-2. Bookmark this URL for quick access
-3. No login required (consider adding authentication for production)
+1. 開啟後台網址：`[YOUR_WEB_APP_URL]?page=admin`
+2. 建議加入書籤
+3. 預設無需登入（正式環境建議加上驗證）
 
-### Dashboard Overview
+### 儀表板總覽
 
-The dashboard displays:
+後台會顯示：
 
-**Statistics Cards:**
-- 待審核 (Pending): Number of bookings waiting for approval
-- 已確認 (Confirmed): Number of confirmed bookings
-- 今日預約 (Today): Number of bookings scheduled for today
-- 總預約數 (Total): Total number of bookings
+**統計卡片：**
+- 待審核（Pending）：待批准的預約數
+- 已確認（Confirmed）：已確認的預約數
+- 今日預約（Today）：當日預約數
+- 總預約數（Total）：累計預約量
 
-**Filters:**
-- Status filter: All, Pending, Confirmed, Completed, Cancelled
-- Refresh button to reload data
+**篩選器：**
+- 狀態篩選：All／Pending／Confirmed／Completed／Cancelled
+- 重新整理按鈕
 
-### Managing Bookings
+### 預約管理
 
-#### 1. Approve a Booking
+#### 1. 批准預約（Approve）
 
-For bookings with "Pending" status:
+適用於「Pending」狀態：
 
-1. Find the booking in the list
-2. Click **"✓ 批准"** (Approve) button
-3. Confirm the action
-4. System will:
-   - Update status to "Confirmed"
-   - Send confirmation notification to customer via LINE
-   - Sync to Google Calendar (if configured)
+1. 找到該筆預約
+2. 點 **「✓ 批准」**
+3. 確認操作
+4. 系統將：
+   - 更新狀態為「Confirmed」
+   - 發送 LINE 確認通知給顧客
+   - 同步至 Google Calendar（若已設定）
 
-#### 2. Reject a Booking
+#### 2. 拒絕預約（Reject）
 
-For bookings with "Pending" status:
+適用於「Pending」狀態：
 
-1. Find the booking in the list
-2. Click **"✗ 拒絕"** (Reject) button
-3. Confirm the action
-4. System will:
-   - Update status to "Cancelled"
-   - Send cancellation notification to customer via LINE
+1. 找到該筆預約
+2. 點 **「✗ 拒絕」**
+3. 確認操作
+4. 系統將：
+   - 更新狀態為「Cancelled」
+   - 發送 LINE 取消通知
 
-#### 3. Reschedule a Booking
+#### 3. 變更時間（Reschedule）
 
-For bookings with "Pending" or "Confirmed" status:
+適用於「Pending」或「Confirmed」：
 
-1. Find the booking in the list
-2. Click **"🔄 變更時間"** (Reschedule) button
-3. In the modal, enter:
-   - New date
-   - New time
-4. Click **"確認變更"** (Confirm Change)
-5. System will:
-   - Update booking date and time
-   - Send reschedule notification showing old vs new time
+1. 找到該筆預約
+2. 點 **「🔄 變更時間」**
+3. 在彈窗中輸入：
+   - 新日期
+   - 新時間
+4. 點 **「確認變更」**
+5. 系統將：
+   - 更新日期與時間
+   - 發送時間變更通知（含原時間與新時間對照）
 
-### Managing Services
+### 管理服務項目
 
-To add or modify services:
+新增或修改服務：
 
-1. Open your Google Sheet
-2. Go to the "Services" tab
-3. Add a new row or modify existing rows:
-   - ID: Unique number
-   - ServiceName: Display name
-   - Duration (mins): Service duration
-   - Price: Price in TWD
-4. Changes appear immediately in the booking form
+1. 開啟你的 Google 試算表
+2. 前往「Services」分頁
+3. 新增或修改資料列：
+   - ID：唯一數字
+   - ServiceName：顯示名稱
+   - Duration (mins)：時長（分鐘）
+   - Price：價格（新台幣）
+4. 表單會立即反映變更
 
-Example:
+範例：
 ```
 ID | ServiceName | Duration (mins) | Price
 6  | VIP套餐     | 180             | 3500
@@ -189,335 +189,335 @@ ID | ServiceName | Duration (mins) | Price
 
 ## LINE Notifications
 
-All notifications use **LINE Flex Messages** for a professional look.
+所有通知均採 **LINE Flex Messages** 呈現，兼具專業與美觀。
 
-### 1. Confirmation Message (Approved)
+### 1. 預約確認（Approved）
 
-Sent when admin approves a booking.
+當管理者批准時發送。
 
-**Content:**
-- ✅ Header: "預約確認"
-- Customer name
-- Booking date
-- Booking time
-- Service name
-- Footer: "期待您的光臨！"
+**內容：**
+- ✅ 標題：「預約確認」
+- 顧客姓名
+- 日期
+- 時間
+- 服務項目
+- 結語：「期待您的光臨！」
 
-**Colors:**
-- Header: Teal (#27ACB2)
-- Body: White background
-- Text: Professional gray tones
+**色彩：**
+- 標題：Teal（#27ACB2）
+- 內文：白色背景
+- 文字：深淺灰階
 
-### 2. Cancellation Message (Rejected)
+### 2. 預約已取消（Rejected）
 
-Sent when admin rejects a booking.
+當管理者拒絕時發送。
 
-**Content:**
-- ❌ Header: "預約已取消"
-- Booking date
-- Booking time
-- Service name
+**內容：**
+- ❌ 標題：「預約已取消」
+- 日期
+- 時間
+- 服務項目
 
-**Colors:**
-- Header: Red (#FF6B6B)
+**色彩：**
+- 標題：Red（#FF6B6B）
 
-### 3. Reschedule Message
+### 3. 預約變更（Reschedule）
 
-Sent when admin changes booking time.
+當管理者變更時間時發送。
 
-**Content:**
-- 🔄 Header: "預約變更"
-- Old date and time (struck through)
-- New date and time (highlighted)
-- Service name
+**內容：**
+- 🔄 標題：「預約變更」
+- 原日期與時間（刪除線）
+- 新日期與時間（強調）
+- 服務項目
 
-**Colors:**
-- Header: Orange (#FFA500)
-- New time: Teal (emphasized)
+**色彩：**
+- 標題：Orange（#FFA500）
+- 新時間：Teal（強調）
 
-### 4. Reminder Message
+### 4. 預約提醒（Reminder）
 
-Sent automatically one day before booking.
+預約前一天自動發送。
 
-**Content:**
-- ⏰ Header: "預約提醒"
-- Message: "提醒您，明天 {time} 有預約喔！"
-- Booking date
-- Booking time
-- Service name
-- Footer: "期待您的光臨！"
+**內容：**
+- ⏰ 標題：「預約提醒」
+- 文字：「提醒您，明天 {time} 有預約喔！」
+- 日期
+- 時間
+- 服務項目
+- 結語：「期待您的光臨！」
 
-**Colors:**
-- Header: Gold (#FFD700)
+**色彩：**
+- 標題：Gold（#FFD700）
 
 ---
 
 ## Automated Features
 
-### Daily Reminder System
+### 每日提醒系統
 
-**How it works:**
+**運作方式：**
 
-1. Time-driven trigger runs daily at 9:00 AM (configurable)
-2. Script scans the Bookings sheet
-3. Finds all bookings with:
-   - Date = Tomorrow
-   - Status = Confirmed
-4. Sends reminder message to each customer
+1. 每天上午 9:00（可調整）由時間驅動觸發器執行
+2. 腳本掃描 Bookings 分頁
+3. 找出以下條件的預約：
+   - 日期 = 明天
+   - 狀態 = Confirmed
+4. 對每位顧客發送提醒
 
-**Setup:**
+**設定：**
 
-1. In Apps Script editor, click Triggers (⏰)
-2. Add trigger:
-   - Function: `checkReminders`
-   - Event: Time-driven
-   - Type: Day timer
-   - Time: 9am to 10am
+1. 在 Apps Script 編輯器點選 Triggers（⏰）
+2. 新增觸發器：
+   - Function：`checkReminders`
+   - Event：Time-driven
+   - Type：Day timer
+   - Time：9am to 10am
 
-**Customization:**
+**客製化：**
 
-To change reminder time:
-- Modify the trigger settings
-- No code changes required
+要更改提醒時間：
+- 直接調整觸發器設定
+- 無需修改程式碼
 
-### Google Calendar Sync
+### Google 行事曆同步
 
-**When enabled**, confirmed bookings automatically create calendar events.
+**啟用後**，已確認的預約將自動建立行程。
 
-**Event details:**
-- Title: `{Service} - {Customer Name}`
-- Start time: Booking date and time
-- Duration: 1 hour (default)
-- Description: Booking ID and customer info
+**事件內容：**
+- 標題：`{Service} - {Customer Name}`
+- 開始時間：預約日期與時間
+- 時長：預設 1 小時
+- 說明：預約 ID 與顧客資訊
 
-**Setup:**
+**設定方式：**
 
-1. Get your Calendar ID from Google Calendar settings
-2. Add it to Script Properties as `ADMIN_CALENDAR_ID`
+1. 從 Google 行事曆設定取得 Calendar ID
+2. 於 Script Properties 填入 `ADMIN_CALENDAR_ID`
 
-### Customer Tracking (CRM)
+### 顧客追蹤（CRM）
 
-**Automatic user record management:**
+**自動管理使用者紀錄：**
 
-- New customer: Creates record in Users sheet
-- Returning customer: Updates LastVisit and increments TotalVisits
-- Track customer loyalty and history
+- 新顧客：在 Users 分頁建立紀錄
+- 舊顧客：更新 LastVisit 並遞增 TotalVisits
+- 便於追蹤忠誠度與歷史
 
-**Use cases:**
-- Identify VIP customers (high TotalVisits)
-- Send targeted promotions
-- Analyze customer retention
+**應用情境：**
+- 辨識 VIP（TotalVisits 較高）
+- 推送目標性行銷
+- 觀察回流與留存
 
 ---
 
 ## Tips and Best Practices
 
-### For Admins
+### 給管理者
 
-1. **Check bookings regularly**: Set a routine to check pending bookings
-2. **Respond quickly**: Approve/reject within 24 hours for better customer experience
-3. **Use reschedule carefully**: Always confirm with customer before rescheduling
-4. **Monitor statistics**: Track daily/weekly trends
-5. **Keep services updated**: Add seasonal services, remove unavailable ones
-6. **Backup data**: Export Google Sheets monthly
+1. 固定檢查待審預約
+2. 儘速回覆：24 小時內審核體驗最佳
+3. 變更時間前請先與顧客確認
+4. 觀察統計趨勢（每日／每週）
+5. 維護服務清單（季節性上架／下架）
+6. 每月匯出一次試算表備份
 
-### For Business Owners
+### 給店家經營者
 
-1. **Promote LIFF URL**: Share in LINE Official Account profile, rich menus, and broadcasts
-2. **Set clear policies**: Define booking rules and cancellation policies
-3. **Train staff**: Ensure all staff know how to use the admin dashboard
-4. **Monitor feedback**: Check customer notes regularly
-5. **Analyze data**: Use Google Sheets to create reports and insights
+1. 宣傳 LIFF 連結：官方帳號檔案頁、Rich Menu、群發
+2. 制定預約與取消政策
+3. 訓練員工熟悉管理後台
+4. 定期檢視顧客備註
+5. 善用試算表做分析與報表
 
-### For Developers
+### 給開發者
 
-1. **Test thoroughly**: Test all flows before going live
-2. **Monitor logs**: Check Apps Script execution logs regularly
-3. **Version control**: Keep track of code changes
-4. **Security**: Add authentication to admin dashboard for production
-5. **Scale carefully**: Archive old bookings if sheet grows large
+1. 上線前務必完整測試所有流程
+2. 定期查看 Apps Script 執行紀錄
+3. 管理版本與異動
+4. 正式環境請替後台加入驗證
+5. 資料量大時請封存舊預約
 
 ---
 
 ## FAQ
 
-### General Questions
+### 一般問題
 
-**Q: Can customers cancel their own bookings?**  
-A: Currently, customers must contact you directly. You can extend the system to add a cancellation feature.
+**Q：顧客能自行取消預約嗎？**  
+A：目前需由顧客聯繫店家。可延伸系統新增「取消功能」。
 
-**Q: Can I add more custom fields?**  
-A: Yes! Modify the form, backend code, and Google Sheets structure.
+**Q：可以新增自訂欄位嗎？**  
+A：可以！請同時調整表單、後端程式與試算表結構。
 
-**Q: Is this system free?**  
-A: Google Apps Script and LINE Messaging API have free tiers. Check limits on their respective platforms.
+**Q：系統免費嗎？**  
+A：Google Apps Script 與 LINE Messaging API 皆有免費額度，請依平台限制使用。
 
-**Q: Can I use this for multiple shops/locations?**  
-A: Yes, but you'll need to modify the code to handle multi-location logic.
+**Q：可支援多門市／多地點嗎？**  
+A：可，但需調整程式以支援多據點邏輯。
 
-### Customer Questions
+### 顧客相關
 
-**Q: Customer says they didn't receive a notification**  
-A: Check:
-1. LINE Channel Access Token is correct
-2. Customer's UserID was captured correctly
-3. Apps Script execution logs for errors
-4. Customer has not blocked your LINE Official Account
+**Q：顧客說沒收到通知**  
+A：請檢查：
+1. Channel Access Token 是否正確
+2. 是否有正確取得顧客的 UserID
+3. Apps Script 執行紀錄是否有錯誤
+4. 顧客是否封鎖你的官方帳號
 
-**Q: Customer can't open the booking form**  
-A: Ensure:
-1. LIFF URL is correct
-2. Customer is opening it in LINE app (not browser)
-3. LIFF endpoint URL is configured correctly
+**Q：顧客打不開預約表單**  
+A：請確認：
+1. LIFF URL 是否正確
+2. 是否在 LINE App 內開啟（非瀏覽器）
+3. LIFF Endpoint URL 設定是否正確
 
-### Admin Questions
+### 後台相關
 
-**Q: Admin dashboard not loading bookings**  
-A: Verify:
-1. SHEET_ID in Script Properties is correct
-2. Sheet name is exactly "Bookings" (case-sensitive)
-3. Sheet has the correct column structure
+**Q：後台沒有載入預約**  
+A：請確認：
+1. Script Properties 的 SHEET_ID 是否正確
+2. 分頁名稱是否精確為「Bookings」（區分大小寫）
+3. 欄位結構是否正確
 
-**Q: Can't approve bookings**  
-A: Check:
-1. LINE Channel Access Token is valid
-2. Script has permission to edit the sheet
-3. Browser console for JavaScript errors
+**Q：無法批准預約**  
+A：請檢查：
+1. Channel Access Token 是否有效
+2. 腳本是否具備編輯試算表的權限
+3. 瀏覽器主控台是否有 JavaScript 錯誤
 
-**Q: Calendar events not being created**  
-A: Ensure:
-1. ADMIN_CALENDAR_ID is set correctly
-2. Script has permission to access the calendar
-3. Calendar exists and is accessible
+**Q：未建立行事曆事件**  
+A：請確認：
+1. 是否正確設定 `ADMIN_CALENDAR_ID`
+2. 腳本是否有權限存取行事曆
+3. 行事曆是否存在且可存取
 
-### Technical Questions
+### 技術相關
 
-**Q: How to update the deployed code?**  
-A: See DEPLOYMENT.md for instructions on updating deployments.
+**Q：如何更新已部署的程式碼？**  
+A：請參見 DEPLOYMENT.md 的更新部署說明。
 
-**Q: Can I customize the notification messages?**  
-A: Yes! Edit the Flex Message JSON in Code.gs functions like `sendConfirmationMessage()`.
+**Q：可以自訂通知內容嗎？**  
+A：可以！在 `Code.gs` 中調整 Flex Message JSON，例如 `sendConfirmationMessage()`。
 
-**Q: How to add authentication to admin dashboard?**  
-A: Implement Google OAuth or password protection in the `doGet()` function.
+**Q：如何替後台加入驗證？**  
+A：可於 `doGet()` 中加入 Google OAuth 或密碼保護。
 
-**Q: Can I export booking data?**  
-A: Yes! Use Google Sheets: File > Download > CSV or Excel format.
+**Q：可以匯出預約資料嗎？**  
+A：可以！在 Google 試算表：檔案 ＞ 下載 ＞ CSV 或 Excel。
 
 ---
 
 ## Customization Examples
 
-### Change Notification Colors
+### 調整通知色彩
 
-Edit the `backgroundColor` in Flex Messages:
+在 Flex Messages 中修改 `backgroundColor`：
 
 ```javascript
 hero: {
   type: 'box',
   layout: 'vertical',
   contents: [...],
-  backgroundColor: '#YOUR_COLOR', // Change this
+  backgroundColor: '#YOUR_COLOR', // 在此更改
   paddingAll: '20px'
 }
 ```
 
-### Add a New Service
+### 新增服務項目
 
-1. Open Google Sheet > Services tab
-2. Add new row:
+1. 開啟 Google 試算表 ＞ Services 分頁
+2. 新增資料列：
    ```
    7 | 精緻美甲 | 150 | 2800
    ```
-3. Service appears immediately in booking form
+3. 服務會立即顯示於預約表單
 
-### Modify Booking Form Fields
+### 調整預約表單欄位
 
-Edit `index.html`:
-1. Add new input field in the form
-2. Update JavaScript to capture the new field
-3. Update `createBooking()` in `Code.gs` to save it
-4. Add column to Bookings sheet in Google Sheets
+修改 `index.html`：
+1. 在表單中加入新的輸入欄位
+2. 更新 JavaScript 以擷取該欄位
+3. 於 `Code.gs` 的 `createBooking()` 中寫入該資料
+4. 在試算表 Bookings 分頁加入對應欄位
 
 ---
 
 ## Support and Maintenance
 
-### Regular Maintenance Tasks
+### 例行維運
 
-**Daily:**
-- Check pending bookings
-- Respond to customer inquiries
+**每日：**
+- 檢查待審預約
+- 回覆顧客訊息
 
-**Weekly:**
-- Review completed bookings
-- Check execution logs for errors
-- Update services if needed
+**每週：**
+- 檢視已完成預約
+- 檢查執行紀錄錯誤
+- 視需求調整服務
 
-**Monthly:**
-- Backup Google Sheets data
-- Review and archive old bookings
-- Analyze booking trends
+**每月：**
+- 備份 Google 試算表
+- 封存舊預約
+- 分析預約趨勢
 
-**Quarterly:**
-- Update LINE Channel Access Token if needed
-- Review and optimize code
-- Check for Google Apps Script updates
+**每季：**
+- 視需要更新 Channel Access Token
+- 程式碼優化
+- 檢查 Apps Script 更新
 
-### Getting Help
+### 取得協助
 
-If you need assistance:
+若需要協助：
 
-1. Check the documentation files:
-   - SETUP.md for initial setup
-   - DEPLOYMENT.md for deployment issues
-   - SCHEMA.md for database structure
+1. 參考文件：
+   - 初始設定：SETUP.md
+   - 部署問題：DEPLOYMENT.md
+   - 資料結構：SCHEMA.md
 
-2. Review logs:
-   - Apps Script execution logs
-   - Browser console (F12)
+2. 檢視紀錄：
+   - Apps Script 執行紀錄
+   - 瀏覽器主控台（F12）
    - LINE Developers Console
 
-3. Common resources:
-   - [Google Apps Script Community](https://stackoverflow.com/questions/tagged/google-apps-script)
-   - [LINE Developers Community](https://www.line-community.me/)
+3. 常用資源：
+   - [Google Apps Script 社群](https://stackoverflow.com/questions/tagged/google-apps-script)
+   - [LINE Developers 社群](https://www.line-community.me/)
 
 ---
 
 ## Credits
 
-Developed based on requirements for beauty businesses requiring:
-- Low-cost solution
-- High efficiency
-- Easy management
-- Professional presentation
-- Automated workflows
+本系統基於美業情境需求而設計：
+- 低成本
+- 高效率
+- 易於管理
+- 專業呈現
+- 自動化流程
 
-Built with:
+採用技術：
 - Google Apps Script
 - LINE LIFF & Messaging API
 - Google Sheets
-- HTML/CSS/JavaScript
+- HTML／CSS／JavaScript
 
 ---
 
 ## License
 
-This project is provided as-is for educational and commercial use. Feel free to modify and adapt it to your needs.
+本專案以「原樣」提供，可用於教育與商用，歡迎依需求修改。
 
 ---
 
 ## Version History
 
-**v1.0.0** (Current)
-- Initial release
-- Customer booking via LIFF
-- Admin dashboard
-- LINE Flex Message notifications
-- Automated daily reminders
-- Google Calendar integration
-- Customer tracking (CRM)
+**v1.0.0**（目前版）
+- 初版發布
+- 透過 LIFF 的顧客預約
+- 管理後台
+- LINE Flex Message 通知
+- 每日自動提醒
+- Google 行事曆整合
+- 顧客追蹤（CRM）
 
 ---
 
-**Last Updated**: December 2025
+**最後更新**：2025 年 12 月

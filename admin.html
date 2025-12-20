@@ -422,15 +422,15 @@
     let currentBookings = [];
     let currentRescheduleBookingId = null;
     
-    // Load bookings on page load
+    // 頁面載入時載入預約
     window.addEventListener('DOMContentLoaded', () => {
       loadBookings();
       
-      // Add filter change listener
+      // 新增篩選變更監聽器
       document.getElementById('statusFilter').addEventListener('change', loadBookings);
     });
     
-    // Load bookings from backend
+    // 從後端載入預約
     async function loadBookings() {
       const statusFilter = document.getElementById('statusFilter').value;
       
@@ -467,7 +467,7 @@
       }
     }
     
-    // Display bookings
+    // 顯示預約
     function displayBookings(bookings) {
       const bookingsList = document.getElementById('bookingsList');
       const emptyState = document.getElementById('emptyState');
@@ -480,7 +480,7 @@
       
       emptyState.style.display = 'none';
       
-      // Sort by date and time (newest first)
+      // 依日期和時間排序（最新的在前）
       bookings.sort((a, b) => {
         const dateA = new Date(a.Date + ' ' + a.Time);
         const dateB = new Date(b.Date + ' ' + b.Time);
@@ -554,7 +554,7 @@
       }).join('');
     }
     
-    // Update statistics
+    // 更新統計資料
     function updateStats(bookings) {
       const pending = bookings.filter(b => b.Status === 'Pending').length;
       const confirmed = bookings.filter(b => b.Status === 'Confirmed').length;
@@ -571,7 +571,7 @@
       document.getElementById('totalCount').textContent = bookings.length;
     }
     
-    // Approve booking
+    // 批准預約
     async function approveBooking(bookingId) {
       if (!confirm('確定要批准此預約嗎？')) {
         return;
@@ -606,7 +606,7 @@
       }
     }
     
-    // Reject booking
+    // 拒絕預約
     async function rejectBooking(bookingId) {
       if (!confirm('確定要拒絕此預約嗎？')) {
         return;
@@ -641,28 +641,28 @@
       }
     }
     
-    // Open reschedule modal
+    // 開啟重新安排對話框
     function openRescheduleModal(bookingId, currentDate, currentTime) {
       currentRescheduleBookingId = bookingId;
       
-      // Set current values
+      // 設定當前值
       document.getElementById('newDate').value = formatDateForInput(currentDate);
       document.getElementById('newTime').value = currentTime;
       
-      // Set minimum date to today
+      // 設定最小日期為今天
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('newDate').min = today;
       
       document.getElementById('rescheduleModal').classList.add('show');
     }
     
-    // Close reschedule modal
+    // 關閉重新安排對話框
     function closeRescheduleModal() {
       document.getElementById('rescheduleModal').classList.remove('show');
       currentRescheduleBookingId = null;
     }
     
-    // Confirm reschedule
+    // 確認重新安排
     async function confirmReschedule() {
       const newDate = document.getElementById('newDate').value;
       const newTime = document.getElementById('newTime').value;
@@ -703,7 +703,7 @@
       }
     }
     
-    // Helper functions
+    // 輔助函式
     function getStatusText(status) {
       const statusMap = {
         'Pending': '待審核',
@@ -717,18 +717,18 @@
     function formatDate(date) {
       if (!date) return '';
       
-      // Handle various date formats
+      // 處理各種日期格式
       if (date instanceof Date) {
         return date.toISOString().split('T')[0];
       }
       
       if (typeof date === 'string') {
-        // If already in YYYY-MM-DD format
+        // 如果已經是 YYYY-MM-DD 格式
         if (date.match(/^\d{4}-\d{2}-\d{2}$/)) {
           return date;
         }
         
-        // If in other format, convert to Date first
+        // 如果是其他格式，先轉換為 Date
         const d = new Date(date);
         if (!isNaN(d.getTime())) {
           const year = d.getFullYear();

@@ -1,6 +1,6 @@
-# System Architecture Overview
+# 系統架構總覽（Architecture）
 
-## 📐 Architecture Diagram
+## 📐 架構圖（Architecture Diagram）
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -48,9 +48,9 @@
 └─────────────────────┘       └────────────────────────┘
 ```
 
-## 🔄 Data Flow
+## 🔄 資料流程（Data Flow）
 
-### 1. Booking Creation Flow
+### 1. 建立預約流程（Booking Creation）
 
 ```
 Customer → LIFF Form → Apps Script (doPost) → Google Sheets (Bookings)
@@ -58,7 +58,7 @@ Customer → LIFF Form → Apps Script (doPost) → Google Sheets (Bookings)
                                             → Return success
 ```
 
-### 2. Booking Approval Flow
+### 2. 預約審核流程（Approval）
 
 ```
 Admin → Admin Dashboard → Apps Script (updateStatus) → Update Sheets
@@ -66,58 +66,58 @@ Admin → Admin Dashboard → Apps Script (updateStatus) → Update Sheets
                                                      → Calendar API (Optional)
 ```
 
-### 3. Daily Reminder Flow
+### 3. 每日提醒流程（Daily Reminder）
 
 ```
 Time Trigger (9 AM) → checkReminders() → Query Sheets (tomorrow's bookings)
                                        → LINE Push API (Reminder messages)
 ```
 
-## 🗂️ File Structure
+## 🗂️ 檔案結構（File Structure）
 
 ```
 Small-Shop-Line-Booking/
 │
-├── Code.gs                 # Main backend logic (Google Apps Script)
-│   ├── doGet()            # HTTP GET handler (serve HTML)
-│   ├── doPost()           # HTTP POST handler (API endpoints)
-│   ├── createBooking()    # Create new booking
-│   ├── getBookings()      # Retrieve bookings
-│   ├── updateBookingStatus() # Approve/reject
-│   ├── rescheduleBooking()   # Change time
-│   ├── pushLineMessage()     # Send LINE notifications
-│   ├── syncToCalendar()      # Google Calendar sync
-│   └── checkReminders()      # Daily reminder trigger
+├── Code.gs                 # 後端主程式（Google Apps Script）
+│   ├── doGet()            # HTTP GET（提供 HTML）
+│   ├── doPost()           # HTTP POST（API 端點）
+│   ├── createBooking()    # 建立新預約
+│   ├── getBookings()      # 讀取預約
+│   ├── updateBookingStatus() # 批准／拒絕
+│   ├── rescheduleBooking()   # 變更時間
+│   ├── pushLineMessage()     # 發送 LINE 通知
+│   ├── syncToCalendar()      # 同步 Google 行事曆
+│   └── checkReminders()      # 每日提醒觸發
 │
-├── index.html             # Customer booking form (LIFF)
-│   ├── LIFF SDK integration
-│   ├── Form validation
-│   ├── Service selection
-│   └── Booking submission
+├── index.html             # 顧客預約表單（LIFF）
+│   ├── LIFF SDK 串接
+│   ├── 表單驗證
+│   ├── 服務選擇
+│   └── 預約提交
 │
-├── admin.html             # Admin dashboard
-│   ├── Booking list view
-│   ├── Status filtering
-│   ├── Approve/reject buttons
-│   ├── Reschedule modal
-│   └── Statistics display
+├── admin.html             # 管理後台
+│   ├── 預約清單
+│   ├── 狀態篩選
+│   ├── 批准／拒絕按鈕
+│   ├── 變更時間彈窗
+│   └── 統計資訊
 │
-├── appsscript.json        # Google Apps Script config
+├── appsscript.json        # Google Apps Script 設定
 │
 ├── .gitignore             # Git ignore rules
 │
-├── LICENSE                # MIT License
+├── LICENSE                # MIT 授權
 │
-├── README.md              # Project overview
-├── QUICKSTART.md          # 30-minute setup guide
-├── SETUP.md               # Complete setup instructions
-├── DEPLOYMENT.md          # Deployment guide
-├── SCHEMA.md              # Database schema
-├── USAGE.md               # Usage guide
-└── ARCHITECTURE.md        # This file
+├── README.md              # 專案總覽
+├── QUICKSTART.md          # 30 分鐘快速安裝
+├── SETUP.md               # 完整安裝指引
+├── DEPLOYMENT.md          # 部署指南
+├── SCHEMA.md              # 資料庫結構
+├── USAGE.md               # 使用指南
+└── ARCHITECTURE.md        # 本文件
 ```
 
-## 📊 Database Schema
+## 📊 資料庫結構（Database Schema）
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -143,48 +143,48 @@ Small-Shop-Line-Booking/
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## 🔐 Security Architecture
+## 🔐 安全性架構（Security Architecture）
 
 ```
 ┌────────────────────────────────────────────┐
 │        Security Layers                     │
 ├────────────────────────────────────────────┤
 │                                            │
-│  1. LINE Authentication                    │
-│     • LIFF requires LINE login             │
-│     • UserID captured automatically        │
+│  1. LINE 驗證                               │
+│     • LIFF 需登入 LINE                      │
+│     • 自動取得使用者 UserID                 │
 │                                            │
-│  2. Google Apps Script Security            │
-│     • Script Properties for secrets        │
-│     • Never expose tokens in code          │
-│     • Execution logs monitoring            │
+│  2. Google Apps Script 安全性               │
+│     • 機密以 Script Properties 保存         │
+│     • 切勿在程式碼中暴露 Token              │
+│     • 監控執行紀錄                          │
 │                                            │
-│  3. Google Sheets Permissions              │
-│     • Restricted sharing                   │
-│     • Script has edit access only          │
-│     • Version history for audit trail      │
+│  3. Google Sheets 權限                      │
+│     • 僅限授權共享                           │
+│     • 腳本具備最低必要的編輯權限             │
+│     • 使用版本歷史作為稽核軌跡             │
 │                                            │
-│  4. API Authentication                     │
-│     • LINE Channel Access Token            │
-│     • Validated requests only              │
+│  4. API 驗證                                │
+│     • 使用 LINE Channel Access Token       │
+│     • 僅接受經驗證的請求                    │
 │                                            │
-│  5. Admin Access Control                   │
-│     • Consider adding authentication       │
-│     • Monitor access logs                  │
+│  5. 後台存取控制                            │
+│     • 建議加入身分驗證                      │
+│     • 監控存取紀錄                          │
 │                                            │
 └────────────────────────────────────────────┘
 ```
 
-## 🚀 Deployment Architecture
+## 🚀 部署架構（Deployment Architecture）
 
-### Development Environment
+### 開發環境（Development）
 
 ```
 Local Files → clasp push → Google Apps Script → Test Deployment
                                               → Test with LIFF test URL
 ```
 
-### Production Environment
+### 正式環境（Production）
 
 ```
 Google Apps Script → Deploy as Web App → Production URL
@@ -194,9 +194,9 @@ Google Apps Script → Deploy as Web App → Production URL
                    LINE Official Account → Share with customers
 ```
 
-## 📱 Client Interaction Flow
+## 📱 用戶互動流程（Client Interaction）
 
-### Customer Journey
+### 顧客旅程（Customer）
 
 ```
 1. Open LINE App
@@ -218,7 +218,7 @@ Google Apps Script → Deploy as Web App → Production URL
 9. Day before: Receive reminder
 ```
 
-### Admin Journey
+### 管理者旅程（Admin）
 
 ```
 1. Open Admin Dashboard URL
@@ -237,23 +237,23 @@ Google Apps Script → Deploy as Web App → Production URL
 6. Customer receives LINE notification
 ```
 
-## 🔧 Technology Stack Details
+## 🔧 技術棧細節（Technology Stack）
 
-### Frontend
+### 前端（Frontend）
 
 - **HTML5**: Structure
 - **CSS3**: Styling with gradients and animations
 - **JavaScript (ES6+)**: Logic and LIFF integration
 - **LINE LIFF SDK 2.x**: LINE authentication and profile
 
-### Backend
+### 後端（Backend）
 
 - **Google Apps Script (V8 Runtime)**: Server-side logic
 - **Google Sheets API**: Database operations
 - **Google Calendar API**: Optional calendar sync
 - **LINE Messaging API**: Push notifications
 
-### Integration Points
+### 整合節點（Integration Points）
 
 1. **LINE LIFF ↔ Apps Script**
    - HTTPS POST requests
@@ -271,9 +271,9 @@ Google Apps Script → Deploy as Web App → Production URL
    - CalendarApp API
    - Event creation and management
 
-## 📈 Scalability Considerations
+## 📈 可擴展性考量（Scalability）
 
-### Current Limitations
+### 目前限制
 
 - **Google Apps Script quotas**:
   - Daily executions: 20,000 (free), 400,000 (paid)
@@ -284,7 +284,7 @@ Google Apps Script → Deploy as Web App → Production URL
   - 5 million cells per spreadsheet
   - 40,000 rows recommended for performance
 
-### Scaling Strategies
+### 擴展策略
 
 1. **Short-term (< 1000 bookings/month)**
    - Current architecture is sufficient
@@ -301,9 +301,9 @@ Google Apps Script → Deploy as Web App → Production URL
    - Use Cloud Functions instead of Apps Script
    - Deploy separate microservices
 
-## 🔄 System Updates
+## 🔄 系統更新（System Updates）
 
-### Update Workflow
+### 更新流程（Workflow）
 
 ```
 1. Make changes to local files
@@ -321,7 +321,7 @@ Google Apps Script → Deploy as Web App → Production URL
 7. Verify with test booking
 ```
 
-### Rollback Procedure
+### 回滾流程（Rollback）
 
 ```
 1. Go to Apps Script → Deploy → Manage deployments
@@ -335,9 +335,9 @@ Google Apps Script → Deploy as Web App → Production URL
 5. Verify system is working
 ```
 
-## 📊 Monitoring & Logging
+## 📊 監控與記錄（Monitoring & Logging）
 
-### What to Monitor
+### 監控重點
 
 1. **Apps Script Executions**
    - Success/failure rates
@@ -359,7 +359,7 @@ Google Apps Script → Deploy as Web App → Production URL
    - Admin approval time
    - Customer satisfaction
 
-### Logging Points
+### 記錄重點（Logging Points）
 
 ```
 Code.gs:
@@ -373,16 +373,16 @@ Client-side:
 └── Network tab for API calls
 ```
 
-## 🎯 Performance Optimization
+## 🎯 效能優化（Performance）
 
-### Current Performance
+### 目前效能
 
 - **Form load time**: < 2 seconds
 - **Booking submission**: 2-3 seconds
 - **Admin dashboard load**: 3-5 seconds (depends on data size)
 - **LINE notification**: < 1 second (API call)
 
-### Optimization Tips
+### 最佳化建議
 
 1. **Reduce API calls**
    - Batch operations when possible
@@ -397,9 +397,9 @@ Client-side:
    - Lazy load non-critical resources
    - Compress images and assets
 
-## 🔄 Backup & Recovery
+## 🔄 備份與復原（Backup & Recovery）
 
-### Backup Strategy
+### 備份策略
 
 ```
 Daily (Automated):
@@ -418,7 +418,7 @@ Yearly (Manual):
 └── Complete archive with documentation
 ```
 
-### Recovery Procedure
+### 復原流程
 
 ```
 1. Identify issue (data loss, corruption, etc.)
@@ -434,7 +434,7 @@ Yearly (Manual):
 6. Document incident
 ```
 
-## 📞 Support Workflow
+## 📞 支援流程（Support Workflow）
 
 ```
 User Reports Issue
@@ -458,23 +458,23 @@ Document Solution
 
 ---
 
-## 🎓 Learning Resources
+## 🎓 學習資源（Learning Resources）
 
-### For Beginners
+### 初學者
 
 1. Start with QUICKSTART.md
 2. Follow SETUP.md step-by-step
 3. Read USAGE.md for operations
 4. Experiment with test bookings
 
-### For Developers
+### 開發者
 
 1. Study Code.gs architecture
 2. Understand Apps Script APIs
 3. Learn LINE LIFF SDK
 4. Read LINE Messaging API docs
 
-### For Business Owners
+### 店家經營者
 
 1. Focus on USAGE.md
 2. Train staff on admin dashboard
@@ -483,6 +483,6 @@ Document Solution
 
 ---
 
-**Last Updated**: December 2025  
-**Version**: 1.0.0  
-**Architecture**: Microservices (LINE + Google Apps Script + Google Sheets)
+**最後更新**：2025 年 12 月  
+**版本**：1.0.0  
+**架構**：微服務（LINE + Google Apps Script + Google Sheets）

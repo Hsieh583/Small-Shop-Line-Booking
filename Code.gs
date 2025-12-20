@@ -1,10 +1,10 @@
 /**
- * LINE Beauty Booking System - Main Backend Script
- * Google Apps Script for handling bookings, LINE integration, and calendar management
+ * LINE 美業預約系統 - 主要後端程式
+ * Google Apps Script 處理預約、LINE 整合和日曆管理
  */
 
-// ==================== Configuration ====================
-// These should be set in Script Properties or a separate config file
+// ==================== 設定檔 ====================
+// 這些應該在腳本屬性或獨立的設定檔中設定
 function getConfig() {
   const scriptProperties = PropertiesService.getScriptProperties();
   return {
@@ -15,10 +15,10 @@ function getConfig() {
   };
 }
 
-// ==================== HTTP Handlers ====================
+// ==================== HTTP 處理器 ====================
 
 /**
- * Serves HTML pages (LIFF booking form or admin dashboard)
+ * 提供 HTML 頁面（LIFF 預約表單或管理後台）
  */
 function doGet(e) {
   const page = e.parameter.page || 'index';
@@ -36,7 +36,7 @@ function doGet(e) {
 }
 
 /**
- * Handles POST requests from LIFF form and admin actions
+ * 處理來自 LIFF 表單和管理操作的 POST 請求
  */
 function doPost(e) {
   try {
@@ -55,7 +55,7 @@ function doPost(e) {
       case 'getServices':
         return getServices();
       default:
-        return createResponse(false, 'Invalid action');
+        return createResponse(false, '無效的操作');
     }
   } catch (error) {
     Logger.log('doPost Error: ' + error.toString());
@@ -63,10 +63,10 @@ function doPost(e) {
   }
 }
 
-// ==================== Booking Operations ====================
+// ==================== 預約操作 ====================
 
 /**
- * Creates a new booking from customer submission
+ * 從客戶提交建立新預約
  */
 function createBooking(data) {
   try {
@@ -74,14 +74,14 @@ function createBooking(data) {
     const sheet = SpreadsheetApp.openById(config.SHEET_ID).getSheetByName('Bookings');
     
     if (!sheet) {
-      throw new Error('Bookings sheet not found');
+      throw new Error('找不到預約工作表');
     }
     
-    // Generate UUID for booking
+    // 為預約產生 UUID
     const bookingId = Utilities.getUuid();
     const timestamp = new Date().toISOString();
     
-    // Append booking data
+    // 新增預約資料
     sheet.appendRow([
       bookingId,
       data.userId,
@@ -95,7 +95,7 @@ function createBooking(data) {
       data.note || ''
     ]);
     
-    // Update or create user record
+    // 更新或建立使用者記錄
     updateUserRecord(data.userId, data.displayName, data.phone);
     
     return createResponse(true, '預約申請已送出，等待設計師確認', { bookingId: bookingId });
@@ -106,7 +106,7 @@ function createBooking(data) {
 }
 
 /**
- * Retrieves bookings (filtered by status if provided)
+ * 取得預約資料（如果提供則依狀態篩選）
  */
 function getBookings(data) {
   try {
@@ -114,7 +114,7 @@ function getBookings(data) {
     const sheet = SpreadsheetApp.openById(config.SHEET_ID).getSheetByName('Bookings');
     
     if (!sheet) {
-      throw new Error('Bookings sheet not found');
+      throw new Error('找不到預約工作表');
     }
     
     const dataRange = sheet.getDataRange();
@@ -122,7 +122,7 @@ function getBookings(data) {
     const headers = values[0];
     const bookings = [];
     
-    // Skip header row
+    // 跳過標題列
     for (let i = 1; i < values.length; i++) {
       const row = values[i];
       const booking = {};
@@ -138,7 +138,7 @@ function getBookings(data) {
       }
     }
     
-    return createResponse(true, 'Bookings retrieved', { bookings: bookings });
+    return createResponse(true, '已取得預約資料', { bookings: bookings });
   } catch (error) {
     Logger.log('getBookings Error: ' + error.toString());
     return createResponse(false, error.toString());
@@ -146,7 +146,7 @@ function getBookings(data) {
 }
 
 /**
- * Updates booking status (Approve/Reject)
+ * 更新預約狀態（批准/拒絕）
  */
 function updateBookingStatus(data) {
   try {
@@ -154,13 +154,13 @@ function updateBookingStatus(data) {
     const sheet = SpreadsheetApp.openById(config.SHEET_ID).getSheetByName('Bookings');
     
     if (!sheet) {
-      throw new Error('Bookings sheet not found');
+      throw new Error('找不到預約工作表');
     }
     
     const bookingId = data.bookingId;
-    const newStatus = data.status; // 'Confirmed' or 'Cancelled'
+    const newStatus = data.status; // 'Confirmed' 或 'Cancelled'
     
-    // Find booking by ID
+    // 依 ID 尋找預約
     const dataRange = sheet.getDataRange();
     const values = dataRange.getValues();
     let bookingRow = null;
@@ -175,13 +175,13 @@ function updateBookingStatus(data) {
     }
     
     if (!bookingRow) {
-      throw new Error('Booking not found');
+      throw new Error('找不到預約');
     }
     
-    // Update status
-    sheet.getRange(rowIndex, 8).setValue(newStatus); // Column 8 is Status
+    // 更新狀態
+    sheet.getRange(rowIndex, 8).setValue(newStatus); // 第 8 欄是狀態
     
-    // Send LINE notification
+    // 傳送 LINE 通知
     const userId = bookingRow[1];
     const name = bookingRow[2];
     const date = bookingRow[4];
@@ -191,7 +191,7 @@ function updateBookingStatus(data) {
     if (newStatus === 'Confirmed') {
       sendConfirmationMessage(userId, name, date, time, service);
       
-      // Sync to Google Calendar if configured
+      // 如果有設定則同步到 Google 日曆
       if (config.ADMIN_CALENDAR_ID) {
         syncToCalendar(bookingId, name, date, time, service);
       }
@@ -199,7 +199,7 @@ function updateBookingStatus(data) {
       sendCancellationMessage(userId, name, date, time, service);
     }
     
-    return createResponse(true, 'Status updated successfully');
+    return createResponse(true, '狀態更新成功');
   } catch (error) {
     Logger.log('updateBookingStatus Error: ' + error.toString());
     return createResponse(false, error.toString());
@@ -207,7 +207,7 @@ function updateBookingStatus(data) {
 }
 
 /**
- * Reschedules a booking to a new date/time
+ * 將預約重新安排到新的日期/時間
  */
 function rescheduleBooking(data) {
   try {
@@ -215,14 +215,14 @@ function rescheduleBooking(data) {
     const sheet = SpreadsheetApp.openById(config.SHEET_ID).getSheetByName('Bookings');
     
     if (!sheet) {
-      throw new Error('Bookings sheet not found');
+      throw new Error('找不到預約工作表');
     }
     
     const bookingId = data.bookingId;
     const newDate = data.newDate;
     const newTime = data.newTime;
     
-    // Find booking by ID
+    // 依 ID 尋找預約
     const dataRange = sheet.getDataRange();
     const values = dataRange.getValues();
     let bookingRow = null;
@@ -237,24 +237,24 @@ function rescheduleBooking(data) {
     }
     
     if (!bookingRow) {
-      throw new Error('Booking not found');
+      throw new Error('找不到預約');
     }
     
     const oldDate = bookingRow[4];
     const oldTime = bookingRow[5];
     
-    // Update date and time
-    sheet.getRange(rowIndex, 5).setValue(newDate); // Column 5 is Date
-    sheet.getRange(rowIndex, 6).setValue(newTime); // Column 6 is Time
+    // 更新日期和時間
+    sheet.getRange(rowIndex, 5).setValue(newDate); // 第 5 欄是日期
+    sheet.getRange(rowIndex, 6).setValue(newTime); // 第 6 欄是時間
     
-    // Send reschedule notification
+    // 傳送重新安排通知
     const userId = bookingRow[1];
     const name = bookingRow[2];
     const service = bookingRow[6];
     
     sendRescheduleMessage(userId, name, oldDate, oldTime, newDate, newTime, service);
     
-    return createResponse(true, 'Booking rescheduled successfully');
+    return createResponse(true, '預約重新安排成功');
   } catch (error) {
     Logger.log('rescheduleBooking Error: ' + error.toString());
     return createResponse(false, error.toString());
@@ -262,7 +262,7 @@ function rescheduleBooking(data) {
 }
 
 /**
- * Gets list of available services
+ * 取得可用服務清單
  */
 function getServices() {
   try {
@@ -270,14 +270,14 @@ function getServices() {
     const sheet = SpreadsheetApp.openById(config.SHEET_ID).getSheetByName('Services');
     
     if (!sheet) {
-      throw new Error('Services sheet not found');
+      throw new Error('找不到服務工作表');
     }
     
     const dataRange = sheet.getDataRange();
     const values = dataRange.getValues();
     const services = [];
     
-    // Skip header row
+    // 跳過標題列
     for (let i = 1; i < values.length; i++) {
       const row = values[i];
       services.push({
@@ -288,17 +288,17 @@ function getServices() {
       });
     }
     
-    return createResponse(true, 'Services retrieved', { services: services });
+    return createResponse(true, '已取得服務清單', { services: services });
   } catch (error) {
     Logger.log('getServices Error: ' + error.toString());
     return createResponse(false, error.toString());
   }
 }
 
-// ==================== User Management ====================
+// ==================== 使用者管理 ====================
 
 /**
- * Updates or creates user record in Users sheet
+ * 在使用者工作表中更新或建立使用者記錄
  */
 function updateUserRecord(userId, displayName, phone) {
   try {
@@ -306,7 +306,7 @@ function updateUserRecord(userId, displayName, phone) {
     const sheet = SpreadsheetApp.openById(config.SHEET_ID).getSheetByName('Users');
     
     if (!sheet) {
-      return; // Skip if Users sheet doesn't exist
+      return; // 如果使用者工作表不存在則跳過
     }
     
     const dataRange = sheet.getDataRange();
@@ -314,7 +314,7 @@ function updateUserRecord(userId, displayName, phone) {
     let userRow = null;
     let rowIndex = -1;
     
-    // Find existing user
+    // 尋找現有使用者
     for (let i = 1; i < values.length; i++) {
       if (values[i][0] === userId) {
         userRow = values[i];
@@ -326,14 +326,14 @@ function updateUserRecord(userId, displayName, phone) {
     const today = new Date().toISOString().split('T')[0];
     
     if (userRow) {
-      // Update existing user
+      // 更新現有使用者
       const totalVisits = (userRow[4] || 0) + 1;
-      sheet.getRange(rowIndex, 2).setValue(displayName); // DisplayName
-      sheet.getRange(rowIndex, 3).setValue(phone); // Phone
-      sheet.getRange(rowIndex, 4).setValue(today); // LastVisit
-      sheet.getRange(rowIndex, 5).setValue(totalVisits); // TotalVisits
+      sheet.getRange(rowIndex, 2).setValue(displayName); // 顯示名稱
+      sheet.getRange(rowIndex, 3).setValue(phone); // 電話
+      sheet.getRange(rowIndex, 4).setValue(today); // 最後來訪
+      sheet.getRange(rowIndex, 5).setValue(totalVisits); // 總來訪次數
     } else {
-      // Create new user
+      // 建立新使用者
       sheet.appendRow([userId, displayName, phone, today, 1]);
     }
   } catch (error) {
@@ -341,27 +341,27 @@ function updateUserRecord(userId, displayName, phone) {
   }
 }
 
-// ==================== Google Calendar Integration ====================
+// ==================== Google 日曆整合 ====================
 
 /**
- * Syncs confirmed booking to Google Calendar
+ * 將已確認的預約同步到 Google 日曆
  */
 function syncToCalendar(bookingId, name, date, time, service) {
   try {
     const config = getConfig();
     
     if (!config.ADMIN_CALENDAR_ID) {
-      return; // Skip if calendar not configured
+      return; // 如果日曆未設定則跳過
     }
     
     const calendar = CalendarApp.getCalendarById(config.ADMIN_CALENDAR_ID);
     
     if (!calendar) {
-      Logger.log('Calendar not found: ' + config.ADMIN_CALENDAR_ID);
+      Logger.log('找不到日曆: ' + config.ADMIN_CALENDAR_ID);
       return;
     }
     
-    // Parse date and time
+    // 解析日期和時間
     const [year, month, day] = date.split('-').map(Number);
     const [hour, minute] = time.split(':').map(Number);
     
@@ -373,23 +373,23 @@ function syncToCalendar(bookingId, name, date, time, service) {
     
     calendar.createEvent(title, startDate, endDate, { description: description });
     
-    Logger.log('Event created in calendar for booking: ' + bookingId);
+    Logger.log('已在日曆中建立預約事件: ' + bookingId);
   } catch (error) {
     Logger.log('syncToCalendar Error: ' + error.toString());
   }
 }
 
-// ==================== LINE Messaging ====================
+// ==================== LINE 訊息 ====================
 
 /**
- * Sends a LINE push message using Flex Message format
+ * 使用 Flex Message 格式傳送 LINE 推送訊息
  */
 function pushLineMessage(userId, flexMessage) {
   try {
     const config = getConfig();
     
     if (!config.CHANNEL_ACCESS_TOKEN) {
-      Logger.log('LINE Channel Access Token not configured');
+      Logger.log('LINE Channel Access Token 未設定');
       return;
     }
     
@@ -411,7 +411,7 @@ function pushLineMessage(userId, flexMessage) {
     };
     
     const response = UrlFetchApp.fetch(url, options);
-    Logger.log('LINE message sent to: ' + userId);
+    Logger.log('LINE 訊息已傳送給: ' + userId);
     
     return response;
   } catch (error) {
@@ -420,7 +420,7 @@ function pushLineMessage(userId, flexMessage) {
 }
 
 /**
- * Sends confirmation message with Flex Message
+ * 使用 Flex Message 傳送確認訊息
  */
 function sendConfirmationMessage(userId, name, date, time, service) {
   const flexMessage = {
@@ -578,7 +578,7 @@ function sendConfirmationMessage(userId, name, date, time, service) {
 }
 
 /**
- * Sends cancellation message
+ * 傳送取消訊息
  */
 function sendCancellationMessage(userId, name, date, time, service) {
   const flexMessage = {
@@ -699,7 +699,7 @@ function sendCancellationMessage(userId, name, date, time, service) {
 }
 
 /**
- * Sends reschedule notification
+ * 傳送重新安排通知
  */
 function sendRescheduleMessage(userId, name, oldDate, oldTime, newDate, newTime, service) {
   const flexMessage = {
@@ -813,11 +813,11 @@ function sendRescheduleMessage(userId, name, oldDate, oldTime, newDate, newTime,
   pushLineMessage(userId, flexMessage);
 }
 
-// ==================== Automated Reminders ====================
+// ==================== 自動提醒 ====================
 
 /**
- * Checks for bookings tomorrow and sends reminders
- * This function should be set up as a time-driven trigger (e.g., daily at 9:00 AM)
+ * 檢查明天的預約並傳送提醒
+ * 此函數應設定為時間觸發器（例如：每日上午 9:00）
  */
 function checkReminders() {
   try {
@@ -825,14 +825,14 @@ function checkReminders() {
     const sheet = SpreadsheetApp.openById(config.SHEET_ID).getSheetByName('Bookings');
     
     if (!sheet) {
-      Logger.log('Bookings sheet not found');
+      Logger.log('找不到預約工作表');
       return;
     }
     
     const dataRange = sheet.getDataRange();
     const values = dataRange.getValues();
     
-    // Calculate tomorrow's date
+    // 計算明天的日期
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     const tomorrowStr = tomorrow.toISOString().split('T')[0];
@@ -840,20 +840,20 @@ function checkReminders() {
     // Check each booking
     for (let i = 1; i < values.length; i++) {
       const row = values[i];
-      const bookingDate = row[4]; // Date column
-      const status = row[7]; // Status column
+      const bookingDate = row[4]; // 日期欄位
+      const status = row[7]; // 狀態欄位
       
-      // Convert date to string format for comparison
+      // 將日期轉換為字串格式以便比較
       let dateStr = bookingDate;
       if (bookingDate instanceof Date) {
         dateStr = bookingDate.toISOString().split('T')[0];
       } else if (typeof bookingDate === 'string' && bookingDate.includes('/')) {
-        // Handle MM/DD/YYYY format
+        // 處理 MM/DD/YYYY 格式
         const parts = bookingDate.split('/');
         dateStr = `${parts[2]}-${parts[0].padStart(2, '0')}-${parts[1].padStart(2, '0')}`;
       }
       
-      // Send reminder if booking is tomorrow and confirmed
+      // 如果預約是明天且已確認則傳送提醒
       if (dateStr === tomorrowStr && status === 'Confirmed') {
         const userId = row[1];
         const name = row[2];
@@ -864,14 +864,14 @@ function checkReminders() {
       }
     }
     
-    Logger.log('Reminder check completed for: ' + tomorrowStr);
+    Logger.log('已完成提醒檢查: ' + tomorrowStr);
   } catch (error) {
     Logger.log('checkReminders Error: ' + error.toString());
   }
 }
 
 /**
- * Sends reminder message
+ * 傳送提醒訊息
  */
 function sendReminderMessage(userId, name, date, time, service) {
   const flexMessage = {
@@ -1007,10 +1007,10 @@ function sendReminderMessage(userId, name, date, time, service) {
   pushLineMessage(userId, flexMessage);
 }
 
-// ==================== Utility Functions ====================
+// ==================== 工具函數 ====================
 
 /**
- * Creates standardized response object
+ * 建立標準化的回應物件
  */
 function createResponse(success, message, data) {
   const response = {

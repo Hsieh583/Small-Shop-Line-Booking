@@ -1,61 +1,61 @@
-# Google Sheets Database Schema
+# Google 試算表資料庫結構（SCHEMA）
 
-This document describes the structure of the Google Sheets database for the LINE Beauty Booking System.
+本文件說明 LINE 美業預約系統的 Google 試算表資料庫結構。
 
-## Overview
+## 概述（Overview）
 
-The system uses Google Sheets as a database with three main tables (sheets):
-1. **Bookings** - Stores all booking records
-2. **Services** - Defines available services
-3. **Users** - Tracks customer information and visit history
+系統使用 Google 試算表作為資料庫，包含三個主要分頁：
+1. **Bookings**：儲存所有預約紀錄
+2. **Services**：定義可提供的服務
+3. **Users**：追蹤顧客資訊與到訪歷史
 
-## Sheet 1: Bookings
+## 分頁 1：Bookings（預約資料）
 
-Stores all customer booking information.
+儲存所有顧客的預約資訊。
 
-### Columns
+### 欄位（Columns）
 
-| Column Name | Data Type | Description | Example | Required |
-|------------|-----------|-------------|---------|----------|
-| ID | String | Unique booking identifier (UUID) | `550e8400-e29b-41d4-a716-446655440000` | Yes |
-| UserID | String | LINE User ID | `U1234567890abcdef` | Yes |
-| Name | String | Customer name | `王小美` | Yes |
-| Phone | String | Customer phone number | `0912345678` | Yes |
-| Date | String | Booking date (YYYY-MM-DD) | `2025-12-12` | Yes |
-| Time | String | Booking time (HH:MM) | `14:30` | Yes |
-| Service | String | Service name | `光療指甲` | Yes |
-| Status | String | Booking status (see Status Enum below) | `Pending` | Yes |
-| CreatedAt | String | Timestamp when booking was created (ISO 8601) | `2025-12-10T10:30:00.000Z` | Yes |
-| Note | String | Additional notes or requirements | `對紅色過敏` | No |
+| 欄位名稱 | 型別 | 說明 | 範例 | 必填 |
+|----------|------|------|------|------|
+| ID | String | 預約唯一識別碼（UUID） | `550e8400-e29b-41d4-a716-446655440000` | Yes |
+| UserID | String | LINE 使用者 ID | `U1234567890abcdef` | Yes |
+| Name | String | 顧客姓名 | `王小美` | Yes |
+| Phone | String | 顧客電話 | `0912345678` | Yes |
+| Date | String | 預約日期（YYYY-MM-DD） | `2025-12-12` | Yes |
+| Time | String | 預約時間（HH:MM） | `14:30` | Yes |
+| Service | String | 服務名稱 | `光療指甲` | Yes |
+| Status | String | 預約狀態（見下方狀態列舉） | `Pending` | Yes |
+| CreatedAt | String | 建立時間戳（ISO 8601） | `2025-12-10T10:30:00.000Z` | Yes |
+| Note | String | 備註或特殊需求 | `對紅色過敏` | No |
 
-### Status Enum
+### 狀態列舉（Status Enum）
 
-- **Pending**: Booking submitted, waiting for approval
-- **Confirmed**: Booking approved by admin
-- **Completed**: Service has been completed
-- **Cancelled**: Booking cancelled or rejected
+- **Pending**：已送出，等待審核
+- **Confirmed**：管理者已批准
+- **Completed**：服務已完成
+- **Cancelled**：已取消或遭拒絕
 
-### Sample Data
+### 範例資料（Sample）
 
 ```
 ID                                    | UserID              | Name   | Phone      | Date       | Time  | Service    | Status    | CreatedAt                    | Note
 550e8400-e29b-41d4-a716-446655440000 | U1234567890abcdef  | 王小美  | 0912345678 | 2025-12-12 | 14:30 | 光療指甲   | Pending   | 2025-12-10T10:30:00.000Z    | 想要紅色
 ```
 
-## Sheet 2: Services
+## 分頁 2：Services（服務項目）
 
-Defines the services offered by the business.
+定義店家可提供之服務。
 
-### Columns
+### 欄位（Columns）
 
-| Column Name | Data Type | Description | Example | Required |
-|------------|-----------|-------------|---------|----------|
-| ID | Number | Service ID | `1` | Yes |
-| ServiceName | String | Name of the service | `基礎保養` | Yes |
-| Duration (mins) | Number | Service duration in minutes | `60` | Yes |
-| Price | Number | Service price in TWD | `1000` | Yes |
+| 欄位名稱 | 型別 | 說明 | 範例 | 必填 |
+|----------|------|------|------|------|
+| ID | Number | 服務 ID | `1` | Yes |
+| ServiceName | String | 服務名稱 | `基礎保養` | Yes |
+| Duration (mins) | Number | 服務時長（分鐘） | `60` | Yes |
+| Price | Number | 服務價格（TWD） | `1000` | Yes |
 
-### Sample Data
+### 範例資料（Sample）
 
 ```
 ID | ServiceName | Duration (mins) | Price
@@ -66,27 +66,27 @@ ID | ServiceName | Duration (mins) | Price
 5  | 指甲彩繪     | 150             | 2500
 ```
 
-### Notes
+### 備註（Notes）
 
-- Services are displayed in the booking form dropdown
-- Format shown to users: `{ServiceName} ({Duration}分鐘 / NT${Price})`
-- Add or modify services directly in the sheet; changes appear immediately in the booking form
+- 服務會顯示在預約表單的下拉選單
+- 顧客端顯示格式：`{ServiceName} ({Duration}分鐘 / NT${Price})`
+- 可直接在此分頁新增／修改；表單會即時反映
 
-## Sheet 3: Users
+## 分頁 3：Users（顧客資料）
 
-Tracks customer information and visit history for CRM purposes.
+用於顧客關係管理（CRM）。
 
-### Columns
+### 欄位（Columns）
 
-| Column Name | Data Type | Description | Example | Required |
-|------------|-----------|-------------|---------|----------|
-| UserID | String | LINE User ID (Primary Key) | `U1234567890abcdef` | Yes |
-| DisplayName | String | Customer's LINE display name | `Mimi` | Yes |
-| Phone | String | Customer phone number | `0912345678` | Yes |
-| LastVisit | String | Date of last booking (YYYY-MM-DD) | `2025-10-01` | Yes |
-| TotalVisits | Number | Total number of bookings | `5` | Yes |
+| 欄位名稱 | 型別 | 說明 | 範例 | 必填 |
+|----------|------|------|------|------|
+| UserID | String | LINE 使用者 ID（主鍵） | `U1234567890abcdef` | Yes |
+| DisplayName | String | 顧客 LINE 顯示名稱 | `Mimi` | Yes |
+| Phone | String | 顧客電話 | `0912345678` | Yes |
+| LastVisit | String | 最近一次預約日期（YYYY-MM-DD） | `2025-10-01` | Yes |
+| TotalVisits | Number | 總預約次數 | `5` | Yes |
 
-### Sample Data
+### 範例資料（Sample）
 
 ```
 UserID              | DisplayName | Phone      | LastVisit  | TotalVisits
@@ -94,117 +94,117 @@ U1234567890abcdef  | Mimi        | 0912345678 | 2025-10-01 | 5
 U9876543210fedcba  | Amy         | 0923456789 | 2025-11-15 | 3
 ```
 
-### Notes
+### 備註（Notes）
 
-- Records are automatically created/updated when a customer makes a booking
-- UserID is automatically captured from LINE LIFF
-- TotalVisits increments with each new booking
-- Use this data for customer relationship management and marketing
+- 當顧客預約時會自動建立／更新紀錄
+- UserID 由 LINE LIFF 自動擷取
+- 每新增預約，TotalVisits 自動累加
+- 可用於顧客經營與行銷分析
 
-## Data Relationships
+## 資料關聯（Relationships）
 
 ```
-Bookings.UserID → Users.UserID (Many-to-One)
-Bookings.Service → Services.ServiceName (Many-to-One)
+Bookings.UserID → Users.UserID（多對一）
+Bookings.Service → Services.ServiceName（多對一）
 ```
 
-## Data Validation Rules
+## 資料驗證規則（Validation）
 
-### Bookings Sheet
+### Bookings 分頁
 
-- **ID**: Must be unique UUID
-- **Phone**: Must be 10 digits starting with 09
-- **Date**: Must be in YYYY-MM-DD format, cannot be in the past
-- **Time**: Must be in HH:MM format (24-hour)
-- **Status**: Must be one of: Pending, Confirmed, Completed, Cancelled
+- **ID**：必須為唯一 UUID
+- **Phone**：必須為 09 開頭的 10 位數
+- **Date**：YYYY-MM-DD 格式，且不可早於今天
+- **Time**：HH:MM（24 小時制）
+- **Status**：必須為 Pending／Confirmed／Completed／Cancelled 之一
 
-### Services Sheet
+### Services 分頁
 
-- **ID**: Must be unique positive integer
-- **Duration (mins)**: Must be positive integer
-- **Price**: Must be positive number
+- **ID**：唯一正整數
+- **Duration (mins)**：正整數
+- **Price**：正數
 
-### Users Sheet
+### Users 分頁
 
-- **UserID**: Must be unique LINE User ID format
-- **TotalVisits**: Must be non-negative integer
+- **UserID**：符合 LINE 使用者 ID 格式且唯一
+- **TotalVisits**：非負整數
 
-## Indexing and Performance
+## 索引與效能（Indexing & Performance）
 
-Since Google Sheets doesn't support traditional database indexes, consider these best practices:
+Google 試算表不支援傳統索引，建議：
 
-1. **Keep UserID in column A** of Users sheet for faster lookups
-2. **Keep ID in column A** of Bookings sheet for faster lookups
-3. **Limit historical data**: Archive old bookings (over 6 months) to a separate sheet
-4. **Use filters**: Utilize Google Sheets built-in filters for common queries
+1. **Users 分頁將 UserID 放在 A 欄** 以加速查找
+2. **Bookings 分頁將 ID 放在 A 欄** 以加速查找
+3. **限制歷史資料量**：將 6 個月以上的舊預約封存至另一分頁
+4. **善用篩選**：利用內建濾器進行常見查詢
 
-## Backup and Maintenance
+## 備份與維護（Backup & Maintenance）
 
-### Regular Backups
+### 例行備份
 
-1. **Automated**: Use Google Drive's version history
-2. **Manual**: Export sheets weekly as CSV or Excel
-3. **Archive**: Move completed bookings older than 6 months to an archive sheet
+1. **自動**：利用 Google 雲端硬碟版本歷史
+2. **手動**：每週匯出為 CSV／Excel
+3. **封存**：將 6 個月以上的完成預約移至封存分頁
 
-### Data Cleanup
+### 資料清理
 
-1. **Monthly**: Review and archive old bookings
-2. **Quarterly**: Clean up cancelled bookings
-3. **Yearly**: Export full data backup
+1. **每月**：檢視並封存舊預約
+2. **每季**：清理取消的預約
+3. **每年**：匯出完整備份
 
-### Data Integrity Checks
+### 資料完整性檢查
 
-Run these checks periodically:
+定期執行以下檢查：
 
-1. No duplicate IDs in Bookings
-2. All UserIDs in Bookings exist in Users
-3. All Services in Bookings exist in Services
-4. No future dates in CreatedAt or LastVisit
-5. TotalVisits matches actual booking count per user
+1. Bookings 中無重複 ID
+2. Bookings 的所有 UserID 皆存在於 Users
+3. Bookings 的所有 Service 皆存在於 Services
+4. CreatedAt 與 LastVisit 不出現未來日期
+5. 每位顧客的 TotalVisits 與實際預約次數相符
 
-## Migration and Upgrades
+## 變更與升級（Migration & Upgrades）
 
-If you need to add new columns:
+若需新增欄位：
 
-1. **Always add new columns to the right** (after existing columns)
-2. Update the Google Apps Script code to handle new columns
-3. Provide default values for existing rows
-4. Document changes in this file
+1. **永遠在現有欄位的右側新增**
+2. 更新 Apps Script 程式，支援新欄位
+3. 為既有資料列提供預設值
+4. 於本文件記錄變更
 
-### Example: Adding a "PaymentStatus" Column
+### 範例：新增「PaymentStatus」欄位
 
-1. Add "PaymentStatus" column after "Note" in Bookings sheet
-2. Set default value "Unpaid" for all existing rows
-3. Update `createBooking()` function in Code.gs
-4. Update admin dashboard to display payment status
+1. 在 Bookings 分頁的「Note」之後新增「PaymentStatus」
+2. 既有資料預設為「Unpaid」
+3. 更新 `Code.gs` 的 `createBooking()` 以寫入新欄位
+4. 後台頁面增加付款狀態的顯示
 
-## Troubleshooting
+## 故障排除（Troubleshooting）
 
-### Common Issues
+### 常見問題
 
-**Issue**: Data not saving
-- Check: Sheet permissions (script must have edit access)
-- Check: Sheet names match exactly (case-sensitive)
-- Check: SHEET_ID in Script Properties is correct
+**問題**：資料未寫入
+- 檢查：試算表權限（腳本需有編輯權）
+- 檢查：分頁名稱是否完全一致（區分大小寫）
+- 檢查：Script Properties 的 SHEET_ID 是否正確
 
-**Issue**: Services not loading in form
-- Check: Services sheet exists and has data
-- Check: Column headers match exactly: ID, ServiceName, Duration (mins), Price
-- Check: No empty rows between data
+**問題**：表單沒有載入服務
+- 檢查：Services 分頁是否存在且有資料
+- 檢查：欄位表頭是否為 ID、ServiceName、Duration (mins)、Price
+- 檢查：資料列中間不可有空白列
 
-**Issue**: User records not updating
-- Check: UserID format is correct
-- Check: Users sheet exists
-- Check: Column headers match exactly
+**問題**：Users 紀錄未更新
+- 檢查：UserID 格式是否正確
+- 檢查：Users 分頁是否存在
+- 檢查：欄位表頭是否正確
 
-## Security Considerations
+## 安全性考量（Security）
 
-1. **Access Control**: Set appropriate sharing permissions on the Google Sheet
-2. **Sensitive Data**: Consider what data to store (avoid sensitive medical information)
-3. **Audit Trail**: Use Google Sheets version history to track changes
-4. **Data Privacy**: Comply with data protection regulations (GDPR, PDPA, etc.)
+1. **存取控制**：設定合適的試算表共用權限
+2. **敏感資料**：審慎評估儲存資訊（避免敏感醫療資訊）
+3. **稽核軌跡**：使用版本歷史追蹤變更
+4. **資料隱私**：遵循資料保護法規（GDPR、PDPA 等）
 
-## Additional Resources
+## 延伸資源（Resources）
 
 - [Google Sheets API Documentation](https://developers.google.com/sheets/api)
 - [Google Apps Script SpreadsheetApp Class](https://developers.google.com/apps-script/reference/spreadsheet/spreadsheet-app)

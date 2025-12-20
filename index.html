@@ -264,13 +264,13 @@
 
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script>
-    // LIFF ID - This should be replaced with actual LIFF ID
+    // LIFF ID - 應替換為實際的 LIFF ID
     const LIFF_ID = '<?= getConfig().LIFF_ID ?>';
     
     let liffUserId = '';
     let liffDisplayName = '';
     
-    // Initialize LIFF
+    // 初始化 LIFF
     async function initializeLiff() {
       try {
         await liff.init({ liffId: LIFF_ID });
@@ -280,28 +280,28 @@
           return;
         }
         
-        // Get user profile
+        // 取得使用者個人資料
         const profile = await liff.getProfile();
         liffUserId = profile.userId;
         liffDisplayName = profile.displayName;
         
         console.log('LIFF initialized:', { userId: liffUserId, displayName: liffDisplayName });
         
-        // Pre-fill name if available
+        // 如果可用則預填名稱
         if (liffDisplayName) {
           document.getElementById('name').value = liffDisplayName;
         }
       } catch (error) {
         console.error('LIFF initialization failed:', error);
-        // Continue without LIFF for testing
+        // 無 LIFF 的測試模式下繼續
         showError('LINE 登入失敗，但您仍可繼續填寫表單');
       }
     }
     
-    // Load services from backend
+    // 從後端載入服務項目
     async function loadServices() {
       try {
-        // For Google Apps Script deployment, the URL would be the web app URL
+        // 對於 Google Apps Script 部署，URL 會是 Web 應用程式 URL
         const scriptUrl = window.location.href.split('?')[0];
         
         const response = await fetch(scriptUrl, {
@@ -327,12 +327,12 @@
         }
       } catch (error) {
         console.error('Failed to load services:', error);
-        // Add default options if loading fails
+        // 如果載入失敗則新增預設選項
         addDefaultServices();
       }
     }
     
-    // Add default services as fallback
+    // 作為備援的預設服務項目
     function addDefaultServices() {
       const serviceSelect = document.getElementById('service');
       const defaultServices = [
@@ -349,7 +349,7 @@
       });
     }
     
-    // Handle form submission
+    // 處理表單提交
     document.getElementById('bookingForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       
@@ -365,20 +365,20 @@
         note: document.getElementById('note').value
       };
       
-      // Validation
+      // 驗證
       if (!formData.name || !formData.phone || !formData.date || !formData.time || !formData.service) {
         showError('請填寫所有必填欄位');
         return;
       }
       
-      // Validate phone number format
+      // 驗證電話號碼格式
       const phoneRegex = /^09\d{8}$/;
       if (!phoneRegex.test(formData.phone)) {
         showError('請輸入正確的手機號碼格式（例如：0912345678）');
         return;
       }
       
-      // Validate date (must be today or future)
+      // 驗證日期（必須是今天或未來日期）
       const selectedDate = new Date(formData.date);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -417,7 +417,7 @@
       }
     });
     
-    // UI Helper Functions
+    // UI 輔助函式
     function showError(message) {
       const errorDiv = document.getElementById('errorMessage');
       errorDiv.textContent = message;
@@ -446,7 +446,7 @@
       document.getElementById('formContainer').style.display = 'none';
       document.getElementById('successMessage').classList.add('show');
       
-      // Close LIFF window after 3 seconds
+      // 3 秒後關閉 LIFF 視窗
       setTimeout(() => {
         if (liff && liff.isInClient()) {
           liff.closeWindow();
@@ -454,7 +454,7 @@
       }, 3000);
     }
     
-    // Set minimum date to today
+    // 設定最小日期為今天
     function setMinDate() {
       const dateInput = document.getElementById('date');
       const today = new Date();
@@ -464,12 +464,12 @@
       dateInput.min = `${year}-${month}-${day}`;
     }
     
-    // Initialize on page load
+    // 頁面載入時初始化
     window.addEventListener('DOMContentLoaded', () => {
       setMinDate();
       loadServices();
       
-      // Initialize LIFF if in LINE environment
+      // 如果在 LINE 環境中則初始化 LIFF
       if (LIFF_ID && LIFF_ID !== '') {
         initializeLiff();
       } else {

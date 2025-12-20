@@ -1,281 +1,281 @@
-# 🚀 Quick Start Guide
+# 🚀 快速開始指南（Quick Start）
 
-This is a quick reference guide to get the LINE Beauty Booking System up and running. For detailed instructions, refer to the specific documentation files.
+這是一份讓你快速啟動 LINE 美業預約系統的速查手冊。若需要更完整步驟，請參考各專題文件。
 
-## 📋 Prerequisites Checklist
+## 📋 事前準備清單
 
-Before starting, ensure you have:
+開始前請確認：
 
-- [ ] Google Account
-- [ ] LINE Developers Account
-- [ ] LINE Official Account (Messaging API Channel)
-- [ ] Basic understanding of Google Apps Script
-- [ ] About 30-60 minutes for initial setup
+- [ ] Google 帳號
+- [ ] LINE Developers 帳號
+- [ ] LINE 官方帳號（已啟用 Messaging API）
+- [ ] 具備 Google Apps Script 基本概念
+- [ ] 預留約 30–60 分鐘完成初始設定
 
-## 🎯 5-Minute Overview
+## 🎯 5 分鐘總覽
 
-This system provides:
-1. **Customer booking form** via LINE LIFF
-2. **Admin dashboard** for managing bookings
-3. **Automated LINE notifications** using Flex Messages
-4. **Daily reminders** for tomorrow's appointments
-5. **Google Calendar sync** (optional)
-6. **Customer tracking** for CRM
+本系統提供：
+1. 透過 LINE LIFF 的「客戶預約表單」
+2. 「管理後台」審核與管理預約
+3. 使用 Flex Message 的「自動 LINE 通知」
+4. 「每日提醒」明日預約
+5. 「Google 行事曆同步」（選用）
+6. 「顧客追蹤（CRM）」
 
-## 📚 Documentation Files
+## 📚 文件對照
 
-| File | Purpose | When to Use |
-|------|---------|-------------|
-| **[SETUP.md](SETUP.md)** | Complete setup guide | First-time setup |
-| **[DEPLOYMENT.md](DEPLOYMENT.md)** | Deployment instructions | Deploying to Apps Script |
-| **[SCHEMA.md](SCHEMA.md)** | Database structure | Setting up Google Sheets |
-| **[USAGE.md](USAGE.md)** | Usage guide & examples | Daily operations |
-| **README.md** | Project requirements | Understanding the system |
+| 檔案 | 目的 | 何時使用 |
+|------|------|----------|
+| **[SETUP.md](SETUP.md)** | 完整安裝設定指南 | 第一次安裝 |
+| **[DEPLOYMENT.md](DEPLOYMENT.md)** | 部署到 Apps Script | 準備上線時 |
+| **[SCHEMA.md](SCHEMA.md)** | 資料庫結構說明 | 建立 Google 試算表 |
+| **[USAGE.md](USAGE.md)** | 使用指南與範例 | 日常操作 |
+| **README.md** | 專案概述與需求 | 快速理解系統 |
 
-## ⚡ Quick Setup (30 Minutes)
+## ⚡ 快速安裝（約 30 分鐘）
 
-### Step 1: Prepare Google Sheet (5 min)
+### Step 1：建立 Google 試算表（約 5 分鐘）
 
-1. Create a new Google Sheet
-2. Create 3 tabs: **Bookings**, **Services**, **Users**
-3. Add column headers as specified in [SCHEMA.md](SCHEMA.md)
-4. Add sample services:
+1. 建立一個新的 Google 試算表
+2. 新增 3 個分頁：**Bookings**、**Services**、**Users**
+3. 依 [SCHEMA.md](SCHEMA.md) 指定欄位名稱建立表頭
+4. 加入示例服務：
    ```
    ID | ServiceName | Duration (mins) | Price
    1  | 基礎保養     | 60              | 1000
    2  | 光療指甲     | 120             | 1800
    3  | 美睫服務     | 90              | 1500
    ```
-5. Copy the Sheet ID from URL
+5. 從網址列複製試算表 ID
 
-### Step 2: Configure LINE (10 min)
+### Step 2：設定 LINE（約 10 分鐘）
 
-1. Go to [LINE Developers Console](https://developers.line.biz/)
-2. Create Messaging API Channel
-3. Get **Channel Access Token**
-4. Create LIFF App (Full size)
-5. Copy **LIFF ID**
+1. 前往 [LINE Developers Console](https://developers.line.biz/)
+2. 建立 Messaging API Channel
+3. 取得 **Channel Access Token**
+4. 建立 LIFF App（Full 尺寸）
+5. 複製 **LIFF ID**
 
-### Step 3: Deploy Apps Script (10 min)
+### Step 3：部署 Apps Script（約 10 分鐘）
 
-1. Go to [Google Apps Script](https://script.google.com/)
-2. Create new project
-3. Copy `Code.gs` → Paste to Code.gs
-4. Add HTML file: `index` → Copy `index.html` → Paste
-5. Add HTML file: `admin` → Copy `admin.html` → Paste
-6. Copy `appsscript.json` content → Replace appsscript.json
-7. Deploy as Web App (Execute as: Me, Access: Anyone)
-8. Copy **Web App URL**
+1. 前往 [Google Apps Script](https://script.google.com/)
+2. 建立新專案
+3. 複製 `Code.gs` → 貼上到 Code.gs
+4. 新增 HTML：`index` → 複製 `index.html` 內容 → 貼上
+5. 新增 HTML：`admin` → 複製 `admin.html` 內容 → 貼上
+6. 複製 `appsscript.json` 內容 → 取代專案中的 appsscript.json
+7. 以 Web App 方式部署（Execute as：Me、Access：Anyone）
+8. 複製 **Web App URL**
 
-### Step 4: Configure Properties (3 min)
+### Step 4：設定腳本屬性（約 3 分鐘）
 
-In Apps Script, add Script Properties:
+在 Apps Script 中新增 Script Properties：
 
 ```
-CHANNEL_ACCESS_TOKEN = [Your LINE Channel Access Token]
-SHEET_ID = [Your Google Sheet ID]
-LIFF_ID = [Your LIFF ID]
-ADMIN_CALENDAR_ID = [Optional: Your Google Calendar ID]
+CHANNEL_ACCESS_TOKEN = [你的 LINE Channel Access Token]
+SHEET_ID = [你的 Google Sheet ID]
+LIFF_ID = [你的 LIFF ID]
+ADMIN_CALENDAR_ID = [選用：你的 Google Calendar ID]
 ```
 
-### Step 5: Connect LINE (2 min)
+### Step 5：串接 LINE（約 2 分鐘）
 
-1. Go back to LINE Developers Console
-2. Edit LIFF App
-3. Set Endpoint URL: `[Web App URL]?page=index`
-4. Save
+1. 回到 LINE Developers Console
+2. 編輯 LIFF App
+3. 設定 Endpoint URL：`[Web App URL]?page=index`
+4. 儲存
 
-### Step 6: Test! (5 min)
+### Step 6：測試！（約 5 分鐘）
 
-1. Get LIFF URL from LINE Console
-2. Open in LINE app
-3. Submit a test booking
-4. Open Admin: `[Web App URL]?page=admin`
-5. Approve the booking
-6. Check LINE notification
+1. 從 LINE Console 取得 LIFF URL
+2. 在 LINE App 中開啟
+3. 送出一筆測試預約
+4. 開啟管理後台：`[Web App URL]?page=admin`
+5. 審核通過該筆預約
+6. 查看是否收到 LINE 通知
 
-## 🔑 Essential URLs
+## 🔑 常用網址
 
-After setup, bookmark these URLs:
+安裝完成後，建議加入書籤：
 
-| What | URL Format | Example |
-|------|-----------|---------|
-| **Admin Dashboard** | `[WebAppURL]?page=admin` | `https://script.google.com/.../exec?page=admin` |
-| **Customer Form** | `https://liff.line.me/[LIFF_ID]` | `https://liff.line.me/1234567890-abcdefgh` |
-| **Google Sheet** | Sheet URL | Your bookings database |
-| **Apps Script** | Script URL | For code updates |
+| 用途 | URL 格式 | 範例 |
+|------|---------|------|
+| **管理後台** | `[WebAppURL]?page=admin` | `https://script.google.com/.../exec?page=admin` |
+| **客戶表單** | `https://liff.line.me/[LIFF_ID]` | `https://liff.line.me/1234567890-abcdefgh` |
+| **Google 試算表** | 試算表網址 | 你的預約資料庫 |
+| **Apps Script** | 腳本網址 | 用於更新程式碼 |
 
-## 🎨 Customization Quick Tips
+## 🎨 快速客製化技巧
 
-### Change Brand Colors
+### 更改品牌色
 
-Edit in `index.html` and `admin.html`:
+在 `index.html` 與 `admin.html` 中修改：
 ```css
 background: linear-gradient(135deg, #27ACB2 0%, #1a8a8f 100%);
-/* Change #27ACB2 to your brand color */
+/* 將 #27ACB2 換成你的品牌色 */
 ```
 
-### Add New Service
+### 新增服務項目
 
-In Google Sheet → Services tab:
+在 Google 試算表 → Services 分頁：
 ```
 7 | 新服務名稱 | 120 | 2000
 ```
-Appears immediately in booking form!
+會立即顯示於預約表單！
 
-### Modify Notification Colors
+### 修改通知色彩
 
-In `Code.gs`, find Flex Message functions and change:
+於 `Code.gs` 中，找到 Flex Message 相關函式並調整：
 ```javascript
-backgroundColor: '#27ACB2'  // Your color
+backgroundColor: '#27ACB2'  // 你的顏色
 ```
 
-### Change Reminder Time
+### 更改提醒時間
 
-Apps Script → Triggers → Edit `checkReminders` trigger → Change time
+Apps Script → Triggers → 編輯 `checkReminders` 觸發器 → 調整時間
 
-## 🐛 Troubleshooting Quick Fixes
+## 🐛 常見問題速修
 
-| Problem | Quick Fix |
-|---------|-----------|
-| Can't access admin | Check Web App "Who has access" = "Anyone" |
-| LIFF won't open | Must open in LINE app, not browser |
-| No LINE notifications | Verify Channel Access Token is correct |
-| Services not loading | Check Sheet name is exactly "Services" |
-| Booking not saving | Check Sheet ID in Script Properties |
+| 問題 | 快速修復 |
+|------|----------|
+| 無法進入後台 | 檢查 Web App「Who has access」是否為「Anyone」 |
+| LIFF 無法開啟 | 必須在 LINE App 內開啟，非一般瀏覽器 |
+| 未收到 LINE 通知 | 確認 Channel Access Token 是否正確 |
+| 服務沒載入 | 檢查分頁名稱是否為「Services」且拼字正確 |
+| 無法寫入預約 | 檢查 Script Properties 的 Sheet ID |
 
-## 📱 Mobile App Access
+## 📱 行動裝置存取
 
-### For Customers:
-1. Add your LINE Official Account
-2. Create Rich Menu with LIFF URL button
-3. Or send LIFF URL in welcome message
+### 給顧客：
+1. 讓顧客加入你的 LINE 官方帳號
+2. 建立含 LIFF 連結的 Rich Menu 按鈕
+3. 或在歡迎訊息中附上 LIFF 連結
 
-### For Admins:
-1. Bookmark admin URL on mobile
-2. Add to home screen for quick access
+### 給管理者：
+1. 用手機將後台網址加入書籤
+2. 加到主畫面，快速開啟
 
-## 🔒 Security Checklist
+## 🔒 安全檢查清單
 
-Before going live:
+上線前請確認：
 
-- [ ] Set Google Sheet sharing to "Restricted"
-- [ ] Keep Channel Access Token secret
-- [ ] Consider adding admin authentication
-- [ ] Set up regular backups
-- [ ] Enable 2FA on Google & LINE accounts
-- [ ] Review execution logs weekly
+- [ ] Google 試算表共用權限為「受限」
+- [ ] 妥善保管 Channel Access Token
+- [ ] 視需求替後台加入身分驗證
+- [ ] 建立定期備份流程
+- [ ] 啟用 Google 與 LINE 的兩步驟驗證
+- [ ] 每週檢視執行紀錄
 
-## 📊 Success Metrics
+## 📊 成效追蹤指標
 
-Track these after launch:
+上線後可追蹤：
 
-- **Booking conversion rate**: Form views → Submissions
-- **Approval time**: Time to approve bookings
-- **Customer satisfaction**: Through follow-up
-- **No-show rate**: Compare confirmed vs completed
-- **Popular services**: Most booked services
-- **Peak booking times**: When customers book
+- **預約轉換率**：表單瀏覽 → 送出比例
+- **審核時間**：從送出到批准所需時間
+- **顧客滿意度**：可用後續回訪評估
+- **爽約率**：已確認 vs. 已完成
+- **熱門服務**：被預約最多的項目
+- **尖峰時段**：顧客較常預約的時間
 
-## 🎓 Learning Path
+## 🎓 學習路徑
 
-If you're new to the technologies:
+若你對相關技術較不熟：
 
-1. **Week 1**: Basic setup, test with personal LINE account
-2. **Week 2**: Customize UI, add your services
-3. **Week 3**: Test with staff, gather feedback
-4. **Week 4**: Soft launch with limited customers
-5. **Week 5+**: Full launch, monitor and optimize
+1. **第 1 週**：完成基本安裝，用個人 LINE 測試
+2. **第 2 週**：調整 UI，加入你的服務
+3. **第 3 週**：與內部同事測試並收集回饋
+4. **第 4 週**：小規模試營運
+5. **第 5 週起**：正式上線並持續優化
 
-## 💡 Pro Tips
+## 💡 實用建議
 
-1. **Test thoroughly** before customer launch
-2. **Keep backup** of Google Sheet weekly
-3. **Monitor logs** first few weeks
-4. **Document changes** you make
-5. **Archive old bookings** monthly (6+ months)
-6. **Update services** seasonally
-7. **Train staff** on admin dashboard
-8. **Set customer expectations** on response time
-9. **Use notes field** for special requests
-10. **Analyze data** monthly for insights
+1. 上線前務必「完整測試」
+2. 每週備份一次 Google 試算表
+3. 前幾週密切「監控執行紀錄」
+4. 將你做的修改「簡單紀錄」
+5. 每月「封存舊預約」（建議 6 個月以上）
+6. 服務內容「依季節更新」
+7. 「訓練員工」熟悉管理後台
+8. 對顧客「說明回覆時效」
+9. 善用「備註欄」記錄特殊需求
+10. 每月「分析數據」找出改進
 
-## 📞 Support Resources
+## 📞 支援資源
 
-### Official Documentation
+### 官方文件
 - [Google Apps Script Docs](https://developers.google.com/apps-script)
 - [LINE Developers Docs](https://developers.line.biz/)
 - [LIFF Documentation](https://developers.line.biz/en/docs/liff/)
 
-### Community
+### 社群
 - [Apps Script Stack Overflow](https://stackoverflow.com/questions/tagged/google-apps-script)
 - [LINE Developers Community](https://www.line-community.me/)
 
-### Logs & Debugging
-- Apps Script: View → Executions
-- Browser: F12 → Console
-- LINE: Developers Console → Logs
+### 紀錄與偵錯
+- Apps Script：View → Executions
+- 瀏覽器：F12 → Console
+- LINE：Developers Console → Logs
 
-## 🎉 Next Steps After Setup
+## 🎉 安裝完成後的下一步
 
-1. **Customize branding**: Colors, logos, text
-2. **Add more services**: Update Services sheet
-3. **Set up triggers**: Daily reminders
-4. **Train team**: Show them admin dashboard
-5. **Create rich menu**: In LINE Official Account
-6. **Test workflows**: End-to-end testing
-7. **Soft launch**: Test with friends/family
-8. **Gather feedback**: Iterate and improve
-9. **Full launch**: Promote to customers
-10. **Monitor & optimize**: Track and improve
+1. 「品牌化」你的顏色、Logo、文案
+2. 「新增服務」：更新 Services 分頁
+3. 「設定排程」：啟用每日提醒
+4. 「教育訓練」：示範管理後台操作
+5. 「建立 Rich Menu」於 LINE 官方帳號
+6. 「端到端流程測試」
+7. 「小規模試營運」：先邀請親友測試
+8. 「收集回饋」並持續改善
+9. 「正式上線」：對外宣傳
+10. 「監控與優化」：持續追蹤表現
 
-## 📈 Scaling Up
+## 📈 擴充建議
 
-When you're ready to grow:
+當你準備規模化：
 
-- Add multiple staff accounts with different permissions
-- Implement payment integration
-- Add SMS notifications as backup
-- Create analytics dashboard
-- Build mobile app version
-- Add inventory management
-- Implement waitlist feature
-- Add customer reviews/ratings
+- 多人帳號與權限管理
+- 付款金流整合
+- 備援用的 SMS 通知
+- 分析儀表板
+- 打包成行動 App 版本
+- 庫存/耗材管理
+- 候補/候位機制
+- 顧客評價與回饋
 
-## ✅ Pre-Launch Checklist
+## ✅ 上線前最終清單
 
-Before opening to customers:
+對外開放前請確認：
 
-- [ ] All 3 sheets created with correct headers
-- [ ] Services populated with your actual services
-- [ ] Apps Script deployed successfully
-- [ ] Script Properties all set correctly
-- [ ] LIFF endpoint URL configured
-- [ ] Channel Access Token working
-- [ ] Test booking submitted and approved
-- [ ] LINE notification received
-- [ ] Admin dashboard accessible
-- [ ] Calendar sync working (if enabled)
-- [ ] Daily reminder trigger set
-- [ ] Staff trained on admin dashboard
-- [ ] Backup procedure established
-- [ ] Customer support plan ready
+- [ ] 三個分頁均已建立且表頭正確
+- [ ] Services 已填入實際服務
+- [ ] Apps Script 已成功部署
+- [ ] Script Properties 已全部設定
+- [ ] LIFF Endpoint URL 已設定
+- [ ] Channel Access Token 可正常使用
+- [ ] 測試預約可送出並審核通過
+- [ ] 顧客可收到 LINE 通知
+- [ ] 管理後台可正常開啟
+- [ ] 行事曆同步正常（若啟用）
+- [ ] 已建立每日提醒觸發器
+- [ ] 員工已完成後台訓練
+- [ ] 已建立備份流程
+- [ ] 已準備顧客服務流程
 
-## 🎊 You're Ready!
+## 🎊 一切就緒！
 
-Once you've completed the setup and testing:
+完成安裝與測試後：
 
-1. Share LIFF URL with customers
-2. Monitor bookings in admin dashboard
-3. Respond to bookings promptly
-4. Celebrate your automated booking system! 🎉
+1. 把 LIFF 連結分享給顧客
+2. 於管理後台監控預約
+3. 盡快回覆與審核
+4. 享受自動化預約系統帶來的效率！🎉
 
 ---
 
-**Need Help?** Refer to the detailed documentation:
-- Setup issues → [SETUP.md](SETUP.md)
-- Deployment issues → [DEPLOYMENT.md](DEPLOYMENT.md)
-- Database questions → [SCHEMA.md](SCHEMA.md)
-- Usage questions → [USAGE.md](USAGE.md)
+需要幫助？請參考詳細文件：
+- 安裝問題 → [SETUP.md](SETUP.md)
+- 部署問題 → [DEPLOYMENT.md](DEPLOYMENT.md)
+- 資料庫問題 → [SCHEMA.md](SCHEMA.md)
+- 操作問題 → [USAGE.md](USAGE.md)
 
-**Version**: 1.0.0 | **Last Updated**: December 2025
+**版本**：1.0.0｜**最後更新**：2025 年 12 月

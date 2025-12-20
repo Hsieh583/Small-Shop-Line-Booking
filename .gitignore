@@ -1,0 +1,39 @@
+# Google Apps Script
+.clasp.json
+.claspignore
+
+# Credentials and secrets
+config.local.gs
+secrets.gs
+*.private.gs
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+tmp/
+temp/
+
+# Node modules (if using clasp or other tools)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/

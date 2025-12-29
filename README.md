@@ -1,109 +1,149 @@
-# Small-Shop-Line-Booking
+# LINE 美業預約系統（LINE Beauty Booking System）
 
-專案名稱：LINE 美業預約與自動化管理系統 (Beauty Booking System via LINE & Google)
-1. 專案概述
-本專案旨在為美業（美甲、美睫、美容等）建立一套低成本、高效率的預約管理系統。系統需整合 LINE 官方帳號（Official Account）與 Google 生態系，實現客戶端自助預約、管理端行事曆管理及自動化通知推播功能。
-2. 技術架構 (Tech Stack)
-為了模擬影片中的「Google 高效管理」並保持開發彈性，採用以下架構：
-前端 (Client Side):
-客戶端: LINE LIFF (LINE Front-end Framework) 嵌入 HTML5 表單，用於獲取 UserID 並提供良好的 UI 體驗。
-管理端: Google Apps Script 部署的 Web App (簡易後台 Dashboard) 或 Google Calendar 整合。
-後端 (Backend): Google Apps Script (GAS)。負責處理 API 請求、商業邏輯與 LINE Webhook。
-資料庫 (Database): Google Sheets。作為關聯式資料庫使用，儲存預約、客戶與服務資料。
-通訊介面: LINE Messaging API (Push Message, Reply Message, Flex Message)。
-3. 功能需求 (Functional Requirements)
-3.1 客戶端功能 (LINE LIFF)
-預約表單:
-自動抓取 LINE UserID 與 DisplayName。
-欄位：姓名、電話、預約日期 (Date Picker)、預約時間 (Time Picker, 需支援非固定間隔，如 11:13)、服務項目 (下拉選單)、備註。
-驗證：必填欄位檢查。
-送出預約:
-資料寫入 Google Sheets 的 Bookings 工作表。
-狀態預設為 Pending (待確認)。
-顯示「預約申請已送出，等待設計師確認」的成功頁面。
-3.2 管理端功能 (Web Dashboard / Admin)
-預約總覽:
-讀取 Google Sheets Bookings 資料。
-以清單或簡易行事曆方式顯示 Pending 狀態的訂單。
-審核流程:
-批准 (Approve): 點擊後，更新 Sheet 狀態為 Confirmed，並觸發 LINE Push API 發送「預約成功通知」給客戶。
-拒絕/取消 (Reject): 更新狀態為 Cancelled，發送通知。
-時間變更 (Reschedule):
-管理員可手動修改預約時間。
-修改後觸發「預約變更通知」給客戶。
-Google Calendar 同步 (選用功能):
-當狀態變更為 Confirmed 時，自動將行程寫入指定的 Google Calendar ID。
-3.3 自動化通知系統 (LINE Messaging API)
-所有通知需使用 Flex Message 以呈現專業質感（參考影片中的卡片樣式）。
-預約確認通知: 包含預約人、時間、項目、地點、確認按鈕。
-變更時間通知: 顯示 原定時間 與 新時間 的對比。
-預約提醒 (Cron Job):
-GAS 設定 Time-driven Trigger (例如每天早上 9:00 執行)。
-掃描 Sheet 中 明日 的預約。
-發送提醒訊息：「提醒您，明天 XX:XX 有預約喔！」。
-4. 資料庫設計 (Google Sheets Schema)
-請建立一個 Google Sheet，並包含以下分頁（Tabs）：
-Tab 1: Bookings (預約資料表)
+一套整合 LINE 官方帳號與 Google 生態系的低成本、高效率預約管理解決方案，專為美業（美甲、美睫、美容等）打造。
 
+## ✨ 專案特色
 
-ID
-UserID
-Name
-Phone
-Date
-Time
-Service
-Status
-CreatedAt
-Note
-uuid
-U123...
-王小美
-0912...
-2025-12-12
-14:30
-光療指甲
-Pending
-Timestamp
-...
+- 🎯 **零成本起步** - 使用 Google Apps Script 與 LINE Messaging API 免費方案
+- 📱 **行動優先** - 透過 LINE LIFF 提供原生 App 般的使用體驗
+- ⚡ **快速部署** - 30 分鐘內完成安裝與設定
+- 🔔 **自動化通知** - LINE Flex Message 專業質感通知
+- 📊 **數據追蹤** - 內建 CRM 顧客關係管理
+- 🗓️ **行事曆同步** - 可選的 Google Calendar 整合
 
-Status Enum: Pending (待審核), Confirmed (已確認), Completed (已完成), Cancelled (已取消)
-Tab 2: Services (服務項目表 - 供選單使用)
-ID
-ServiceName
-Duration (mins)
-Price
-1
-基礎保養
-60
-1000
-2
-光療指甲
-120
-1800
+## 🚀 快速開始
 
-Tab 3: Users (客戶資料表 - 供 CRM 使用)
-UserID
-DisplayName
-Phone
-LastVisit
-TotalVisits
-U123...
-Mimi
-0912...
-2025-10-01
-5
+### 新手入門
 
-5. 系統流程圖 (Logic Flow)
-用戶填單 -> LIFF (POST) -> GAS (doPost) -> 寫入 Bookings Sheet -> 回傳成功訊息。
-管理員審核 -> 打開 Admin Web App -> 讀取 Sheet -> 點擊「批准」 -> GAS 更新 Sheet 狀態 -> GAS 呼叫 LINE Messaging API -> 用戶收到確認卡片。
-每日排程 -> GAS Trigger -> 篩選 Sheet 明日訂單 -> GAS 呼叫 LINE Messaging API -> 用戶收到提醒。
-6. 開發環境變數 (Environment Variables)
-CHANNEL_ACCESS_TOKEN: LINE Developers 提供。
-SHEET_ID: Google Sheet 的 ID。
-LIFF_ID: LINE LIFF App ID。
-ADMIN_CALENDAR_ID: (選用) 用於同步的 Google Calendar ID。
-7. 交付項目
-Code.gs: 包含 doGet (Serve HTML), doPost (Handle API), syncToCalendar, pushLineMessage, checkReminders 等函式。
-index.html: 用於 LIFF 的預約表單前端代碼 (含 CSS/JS)。
-admin.html: 管理員後台介面。
+1. 📖 閱讀 **[快速入門指南（QUICKSTART.md）](QUICKSTART.md)** - 30 分鐘完成部署
+2. 🎬 跟著 **[完整設定指南（SETUP.md）](SETUP.md)** 逐步操作
+3. 🚢 參考 **[部署說明（DEPLOYMENT.md）](DEPLOYMENT.md)** 上線
+
+### 已部署用戶
+
+- 📘 查看 **[使用指南（USAGE.md）](USAGE.md)** 了解日常操作
+- 💾 參考 **[資料庫結構（SCHEMA.md）](SCHEMA.md)** 管理數據
+- 🏗️ 閱讀 **[系統架構（ARCHITECTURE.md）](ARCHITECTURE.md)** 深入了解
+
+## 📚 完整文件索引
+
+| 文件 | 說明 | 適用對象 |
+|------|------|----------|
+| **[🚀 QUICKSTART.md](QUICKSTART.md)** | 30 分鐘快速入門 | 新手、急需上線 |
+| **[📖 SETUP.md](SETUP.md)** | 完整設定指南 | 首次安裝 |
+| **[🚢 DEPLOYMENT.md](DEPLOYMENT.md)** | 部署說明（手動 & clasp） | 技術人員 |
+| **[💾 SCHEMA.md](SCHEMA.md)** | 資料庫結構 | 需要調整資料表 |
+| **[📘 USAGE.md](USAGE.md)** | 使用指南與範例 | 日常操作、管理員 |
+| **[🏗️ ARCHITECTURE.md](ARCHITECTURE.md)** | 系統架構總覽 | 開發者、技術人員 |
+| **[📋 REQUIREMENTS.md](REQUIREMENTS.md)** | 原始需求規格 | 了解專案需求 |
+
+## 🎯 核心功能
+
+### 顧客端（Customer）
+
+- ✅ LINE LIFF 預約表單
+- ✅ 自動取得 LINE 使用者資訊
+- ✅ 即時預約狀態回饋
+- ✅ 預約確認與變更通知
+- ✅ 預約前一天自動提醒
+
+### 管理端（Admin）
+
+- ✅ Web 管理後台
+- ✅ 預約審核（批准／拒絕）
+- ✅ 預約時間變更
+- ✅ 預約統計儀表板
+- ✅ 服務項目管理
+- ✅ 顧客資料追蹤（CRM）
+- ✅ Google Calendar 同步（選用）
+
+### 自動化（Automation）
+
+- ✅ LINE Flex Message 專業通知
+- ✅ 每日自動提醒排程
+- ✅ 預約狀態變更通知
+- ✅ 顧客到訪記錄自動更新
+
+## 🛠️ 技術棧（Tech Stack）
+
+- **前端**：HTML5 + CSS3 + JavaScript + LINE LIFF SDK
+- **後端**：Google Apps Script (GAS)
+- **資料庫**：Google Sheets
+- **通訊**：LINE Messaging API
+- **整合**：Google Calendar API（選用）
+
+詳細架構說明請參見 [ARCHITECTURE.md](ARCHITECTURE.md)
+
+## 📦 專案檔案
+
+```
+Small-Shop-Line-Booking/
+├── Code.gs              # 後端邏輯（Google Apps Script）
+├── index.html           # 顧客預約表單（LIFF）
+├── admin.html           # 管理後台
+├── appsscript.json      # Apps Script 設定
+├── README.md            # 本文件
+├── QUICKSTART.md        # 快速入門
+├── SETUP.md             # 完整設定
+├── DEPLOYMENT.md        # 部署指南
+├── USAGE.md             # 使用說明
+├── SCHEMA.md            # 資料結構
+├── ARCHITECTURE.md      # 系統架構
+├── REQUIREMENTS.md      # 需求規格
+└── LICENSE              # MIT 授權
+```
+
+## ✅ 實作狀態
+
+本專案已完全實作完成，所有功能可立即部署使用：
+
+- ✅ 完整的後端 API（Code.gs）
+- ✅ 顧客預約表單與 LIFF 整合（index.html）
+- ✅ 管理後台介面（admin.html）
+- ✅ Google Apps Script 設定（appsscript.json）
+- ✅ 完整文件套件
+
+## 🎓 使用情境
+
+### 適合誰使用？
+
+- 💅 美甲／美睫工作室
+- 💇 美髮沙龍
+- 💆 美容 SPA
+- 🎨 其他需要預約制的美業服務
+
+### 為什麼選擇這套系統？
+
+- **低成本**：免費額度足夠中小型店家使用
+- **易上手**：無需程式背景，30 分鐘完成設定
+- **高整合**：顧客習慣的 LINE + 店家熟悉的 Google
+- **可擴展**：程式碼開源，可依需求客製化
+
+## 🔒 安全性
+
+- LINE LIFF 使用者驗證
+- Google Apps Script 權限控管
+- Script Properties 保護機密資訊
+- 試算表存取權限設定
+
+詳細資訊請參見 [ARCHITECTURE.md 的安全性章節](ARCHITECTURE.md#-security-architecture)
+
+## 📄 授權（License）
+
+本專案採用 [MIT License](LICENSE) 授權，可自由使用於教育與商業用途。
+
+## 🤝 貢獻（Contributing）
+
+歡迎提交 Issue 或 Pull Request！
+
+## 📞 支援（Support）
+
+- 📖 詳閱各項文件
+- 💡 查看 [USAGE.md 的 FAQ 章節](USAGE.md#faq)
+- 🔍 參考 [SETUP.md 的故障排除](SETUP.md#故障排除troubleshooting)
+
+---
+
+**版本**：1.0.0  
+**最後更新**：2025 年 12 月 20 日  
+**開發者**：專為美業打造的預約管理解決方案
